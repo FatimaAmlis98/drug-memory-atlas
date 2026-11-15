@@ -7,7 +7,7 @@ Each effect is estimated within its own batch against its own vehicle (DMSO both
 batch shift cancels. This assumes batch does not interact with treatment; it cannot be tested here.
 
 Outputs (reports/statistical_results/GSE145356/):
-  de_<contrast>.csv, persistence_genes.csv, reversibility_summary.csv, run_parameters.json
+  de_<contrast>.csv.gz, persistence_genes.csv.gz, reversibility_summary.csv, run_parameters.json
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def main() -> int:
 
     def de(test: str, ref: str) -> pd.DataFrame:
         res = run_deseq(counts, meta, "condition", test, ref, min_count=PARAMS["min_count"])
-        path = OUT / f"de_{test}_vs_{ref}.csv"
+        path = OUT / f"de_{test}_vs_{ref}.csv.gz"
         res.to_csv(path, index_label="gene_id")
         written.append(path)
         print(f"{test} vs {ref}: {int((res.padj < 0.05).sum())} genes padj<0.05 of {len(res)} tested")
@@ -95,7 +95,7 @@ def main() -> int:
     )
     # A 'persistent' call additionally needs the withdrawal effect itself to be significant and same-signed.
     df["withdrawal_significant_same_sign"] = (df.padj_wd < 0.05) & (np.sign(df.beta_wd) == np.sign(df.beta_treat))
-    path = OUT / "persistence_genes.csv"
+    path = OUT / "persistence_genes.csv.gz"
     df.sort_values("persistence_ratio", ascending=False).to_csv(path, index_label="gene_id")
     written.append(path)
 

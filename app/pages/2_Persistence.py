@@ -65,7 +65,7 @@ st.dataframe(d, use_container_width=True, hide_index=True)
 download(d, "persistence_projection.csv")
 
 st.subheader("CRC PDX: gene level (replicated, E3)")
-g = read_csv("statistical_results/GSE145356/persistence_genes.csv")
+g = read_csv("statistical_results/GSE145356/persistence_genes.csv.gz")
 if g is not None:
     g = g[g.persistence_ratio.notna()]
     n = int(g.withdrawal_significant_same_sign.sum())

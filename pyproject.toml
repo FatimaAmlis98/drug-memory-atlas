@@ -9,6 +9,7 @@ description = "Evidence-graded re-analysis of persistence, reversibility and clo
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+authors = [{ name = "FatimaAmlis98" }]
 dependencies = [
     "numpy>=2.0",
     "pandas>=2.2",
@@ -30,8 +31,12 @@ analysis = [
     "seaborn>=0.13",
     "plotly>=5.22",
 ]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "pre-commit>=3.7"]
 app = ["streamlit==1.40.2", "plotly>=5.22"]
+
+[project.urls]
+Repository = "https://github.com/FatimaAmlis98/drug-memory-atlas"
+Issues = "https://github.com/FatimaAmlis98/drug-memory-atlas/issues"
 
 [project.scripts]
 dma = "drug_memory_atlas.cli:main"
@@ -48,7 +53,7 @@ line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP"]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.isort]
 # app/data.py is imported as `data`; without this, ruff classifies it as first-party only when an

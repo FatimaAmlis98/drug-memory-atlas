@@ -140,7 +140,7 @@ def fig2_persistence():
 
 
 def fig3_pdx():
-    g = pd.read_csv(RES / "GSE145356" / "persistence_genes.csv", index_col=0)
+    g = pd.read_csv(RES / "GSE145356" / "persistence_genes.csv.gz", index_col=0)
     g = g[g.persistence_ratio.notna()]
     sens = pd.read_csv(RES / "GSE145356" / "sensitivity.csv")
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 3.2), gridspec_kw={"width_ratios": [1.2, 1]})

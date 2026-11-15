@@ -72,16 +72,16 @@ rule gse145356_persistence:
         "scripts/run_gse145356_persistence.py",
     output:
         f"{RES}/GSE145356/reversibility_summary.csv",
-        f"{RES}/GSE145356/persistence_genes.csv",
-        f"{RES}/GSE145356/de_CPT_DTP_vs_CTRL.csv",
-        f"{RES}/GSE145356/de_CPT_REGROW_vs_DMSO.csv",
+        f"{RES}/GSE145356/persistence_genes.csv.gz",
+        f"{RES}/GSE145356/de_CPT_DTP_vs_CTRL.csv.gz",
+        f"{RES}/GSE145356/de_CPT_REGROW_vs_DMSO.csv.gz",
     shell:
         "{PY} scripts/run_gse145356_persistence.py"
 
 
 rule gse145356_sensitivity:
     input:
-        f"{RES}/GSE145356/de_CPT_DTP_vs_CTRL.csv",
+        f"{RES}/GSE145356/de_CPT_DTP_vs_CTRL.csv.gz",
         "scripts/run_gse145356_sensitivity.py",
     output:
         f"{RES}/GSE145356/sensitivity.csv",
@@ -155,8 +155,8 @@ rule oliveira_persistence:
 
 rule pathways:
     input:
-        f"{RES}/GSE145356/de_CPT_DTP_vs_CTRL.csv",
-        f"{RES}/GSE145356/de_CPT_REGROW_vs_DMSO.csv",
+        f"{RES}/GSE145356/de_CPT_DTP_vs_CTRL.csv.gz",
+        f"{RES}/GSE145356/de_CPT_REGROW_vs_DMSO.csv.gz",
         f"{RES}/Oliveira2025/persistence_by_drug.csv",
         f"{RES}/GSE279162/decomposition_genes.csv.gz",
         "scripts/run_pathways.py",

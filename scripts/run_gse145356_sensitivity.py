@@ -36,7 +36,7 @@ def mean_diff(lc: pd.DataFrame, meta: pd.DataFrame, a: str | list[str], b: str |
 def main() -> int:
     counts, meta = load()
     lc_all = log_cpm(counts)
-    de_t = pd.read_csv(OUT / "de_CPT_DTP_vs_CTRL.csv", index_col=0)
+    de_t = pd.read_csv(OUT / "de_CPT_DTP_vs_CTRL.csv.gz", index_col=0)
     rows = []
 
     def add(analysis: str, setting: str, genes: pd.Index, bt: pd.Series, bw: pd.Series, **extra):

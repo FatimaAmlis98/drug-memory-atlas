@@ -1,0 +1,19 @@
+{
+  "title": "Drug Memory Atlas: evidence-graded re-analysis of post-treatment cell-state persistence in public cancer data",
+  "description": "An evidence-graded re-analysis of whether treatment-induced cancer cell states persist after the drug is removed, and whether post-treatment shifts reflect clonal selection or within-lineage state change, using public longitudinal bulk, single-cell and lineage-barcoded data.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "FatimaAmlis98"
+    }
+  ],
+  "keywords": [
+    "drug-tolerant persister",
+    "single-cell RNA-seq",
+    "lineage tracing",
+    "drug resistance",
+    "reproducible research"
+  ],
+  "access_right": "open"
+}

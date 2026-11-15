@@ -77,7 +77,7 @@ The figures use a validated colour palette: categorical slots 1–3 pass colour-
 
 **Methods.** DESeq2 (PyDESeq2 0.5.4) on HTSeq counts, n = 3 tumours per arm (CTRL n = 4). Projection as in Figure 2.
 
-**Data source.** `statistical_results/GSE145356/persistence_genes.csv`, `sensitivity.csv`.
+**Data source.** `statistical_results/GSE145356/persistence_genes.csv.gz`, `sensitivity.csv`.
 
 **Interpretation.**
 - Most of the CPT-11 response reverses.

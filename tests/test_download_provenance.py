@@ -19,7 +19,8 @@ class RangeHandler(SimpleHTTPRequestHandler):
         rng = self.headers.get("Range")
         path = self.translate_path(self.path)
         try:
-            data = open(path, "rb").read()
+            with open(path, "rb") as fh:
+                data = fh.read()
         except OSError:
             self.send_error(404)
             return None

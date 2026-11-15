@@ -52,7 +52,7 @@ This report follows the Phase 9 checklist of the master prompt. **It does not cl
 - Fig 5: pathway persistence
 
 **Tables:**
-- `GSE145356/{persistence_genes,reversibility_summary,sensitivity}.csv`
+- `GSE145356/persistence_genes.csv.gz`, `GSE145356/{reversibility_summary,sensitivity}.csv`
 - `Oliveira2025/**/persistence_by_drug.csv`
 - `*/decomposition_summary.csv`
 - `pathways/pathway_evidence_levels.csv`

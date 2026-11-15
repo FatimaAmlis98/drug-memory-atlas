@@ -4,7 +4,7 @@ title: "Drug Memory Atlas: evidence-graded re-analysis of post-treatment cell-st
 type: software
 authors:
   - name: "FatimaAmlis98"
-repository-code: "https://github.com/FatimaAmlis98/DrugResponse-Omics-bioinformatics-pipeline"
+repository-code: "https://github.com/FatimaAmlis98/drug-memory-atlas"
 license: MIT
 version: "0.1.0"
 date-released: "2026-11-08"

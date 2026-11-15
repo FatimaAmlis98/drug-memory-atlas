@@ -1,5 +1,9 @@
 # Drug Memory Atlas
 
+[![CI](https://github.com/FatimaAmlis98/drug-memory-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/FatimaAmlis98/drug-memory-atlas/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
+
 An evidence-graded re-analysis of whether treatment-induced cancer cell states **persist after the drug is removed**, and whether post-treatment shifts reflect **clonal selection** or **within-lineage state change**, using public longitudinal data.
 
 > **Scope, honestly stated.** Of 10 audited datasets, 3 have a verified drug-free interval, and only 1 (a CRC PDX) has biological replicates. Single-cell results are exploratory (n = 1 per condition). See [Limitations](#limitations).
@@ -20,12 +24,6 @@ Details:
 
 ## Repository layout
 
-This project lives in the `drug-memory-atlas/` folder of the repository, next to the separate DrugResponse-Omics pipeline in `bioinfo repo/`. Run every command below from inside it:
-
-```bash
-cd drug-memory-atlas
-```
-
 
 ```
 config/datasets.yaml        condition dictionary (every mapping cites its source)
@@ -41,11 +39,15 @@ data/                       raw/interim/processed data (not committed)
 
 ## Installation
 
-Python ≥ 3.12 is required (the pinned `anndata` needs 3.12; developed on 3.13, tested in CI on 3.12).
+Python 3.12 is used (the pinned `anndata` needs ≥ 3.12). [uv](https://docs.astral.sh/uv/) installs it and the exact package versions in `uv.lock`:
 
 ```bash
-python -m pip install -e ".[analysis,app,dev]"
+git clone https://github.com/FatimaAmlis98/drug-memory-atlas.git
+cd drug-memory-atlas
+uv sync --extra analysis --extra app --extra dev
 ```
+
+Prefix the commands below with `uv run` (for example `uv run pytest`), or activate the environment with `source .venv/bin/activate`. Without uv, `python -m pip install -e ".[analysis,app,dev]"` also works, with unpinned versions.
 
 The organoid data are R Seurat objects, so exporting them also needs R with SeuratObject. On Ubuntu:
 
@@ -55,7 +57,7 @@ sudo apt-get install -y r-base-core r-cran-seuratobject r-cran-matrix
 
 ## Running
 
-Run the tests and the linter:
+Run the tests and the linter (CI runs the same on every push and pull request; install the git hooks once with `pre-commit install`):
 
 ```bash
 pytest
@@ -83,7 +85,7 @@ python -m drug_memory_atlas.cli harmonize --dataset GSE145356
 python scripts/run_gse145356_persistence.py
 ```
 
-Or run the whole pipeline with Snakemake (it reruns only what is out of date). A full rerun on 2026-11-14 reproduced all 49 result tables exactly; see `reports/reproducibility_check.md`. To check a rerun yourself, use `python scripts/compare_to_committed.py`.
+Or run the whole pipeline with Snakemake (it reruns only what is out of date). A full rerun on 2026-11-14 reproduced all 49 result tables exactly; see `reports/reproducibility_check.md`. Since then the six largest GSE145356 tables (`de_*` and `persistence_genes`) are stored gzip-compressed as `.csv.gz` (same values, about 70% smaller); pandas reads them directly. To check a rerun yourself, use `python scripts/compare_to_committed.py`.
 
 ```bash
 snakemake -s workflows/Snakefile --directory . --cores 1
@@ -123,3 +125,11 @@ The full list is in `docs/methodology.md` and in each results README.
 ## Status
 
 See [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
+
+## Citation and license
+
+Please cite this software with the metadata in [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button), and cite the original data sources listed above. Tagged releases are archived on Zenodo with a DOI. The code is released under the [MIT License](LICENSE).
+
+## History
+
+This project was first developed in the `drug-memory-atlas/` folder of a multi-project repository (DrugResponse-Omics-bioinformatics-pipeline) and moved to its own repository on 2026-11-15 with its full commit history.

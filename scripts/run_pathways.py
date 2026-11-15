@@ -91,8 +91,8 @@ def main() -> int:
 
     # 1. CRC PDX (bulk)
     sym = ensembl_to_symbol()
-    t = pd.read_csv(RES / "GSE145356" / "de_CPT_DTP_vs_CTRL.csv", index_col=0)
-    w = pd.read_csv(RES / "GSE145356" / "de_CPT_REGROW_vs_DMSO.csv", index_col=0)
+    t = pd.read_csv(RES / "GSE145356" / "de_CPT_DTP_vs_CTRL.csv.gz", index_col=0)
+    w = pd.read_csv(RES / "GSE145356" / "de_CPT_REGROW_vs_DMSO.csv.gz", index_col=0)
     # expression-matched rankings (see residualize_by_expression): DTP shows a global expression-dependent shift
     rt = residualize_by_expression(t["stat"], np.log10(t["baseMean"] + 1))
     rw = residualize_by_expression(w["stat"], np.log10(w["baseMean"] + 1))
