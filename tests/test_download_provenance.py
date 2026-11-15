@@ -25,12 +25,15 @@ class RangeHandler(SimpleHTTPRequestHandler):
             self.send_error(404)
             return None
         if rng:
-            start = int(rng.split("=")[1].split("-")[0])
+            first, _, last = rng.split("=")[1].partition("-")
+            start = int(first)
+            end = min(int(last), len(data) - 1) if last else len(data) - 1
             if start >= len(data):
                 self.send_error(416)
                 return None
-            body = data[start:]
+            body = data[start : end + 1]
             self.send_response(206)
+            self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
         else:
             body = data
             self.send_response(200)

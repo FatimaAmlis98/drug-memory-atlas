@@ -66,3 +66,10 @@ Shares are of the total expression shift vector relative to the untreated cells;
 - A leave-dominant-clone-out sensitivity analysis.
 - A gene-set or pathway view of which programs change within lineages.
 - Comparison with the organoid study, which does have an on-drug sample before its drug holiday.
+
+## Update: replicate check with gDNA barcodes (2026-11-15)
+
+See `../GSE279162_gDNA/README.md`. The authors' gDNA barcode counts from an independent 12-arm experiment (two biological replicates per drug) show:
+- **CoCl2 is replicated.** One dominant clone in both independent splits and in a separate experiment, so the CoCl2 selection share has biological-replicate support.
+- **Cisplatin is not replicated.** No clone exceeds 1% in either 5 µM split. The cisplatin selection share above should be treated as specific to this experiment. A cisplatin dose difference (the paper uses "either 5 or 15 μM") is a plausible, unconfirmed explanation.
+- **Selection is drug-specific.** Selection is reproducible between independent splits of the same drug (top-50 overlap 0.58–0.92) but not across drugs.

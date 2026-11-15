@@ -1,0 +1,8 @@
+{
+  "parameters": {
+    "min_reads_union": 20,
+    "top_n": 50,
+    "rpm_pseudocount": 1.0
+  },
+  "source": "figshare:25024463"
+}

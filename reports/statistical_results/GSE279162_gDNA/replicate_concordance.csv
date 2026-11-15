@@ -1,0 +1,79 @@
+comparison,drug_a,drug_b,split,spearman,n_barcodes,top50_overlap
+technical (Rep1 vs Rep2),Acid,Acid,1,0.6283197431916935,8862,0.86
+technical (Rep1 vs Rep2),Acid,Acid,2,0.49422748148109097,7077,0.78
+technical (Rep1 vs Rep2),Cisplatin,Cisplatin,1,0.5605699758506113,7457,0.72
+technical (Rep1 vs Rep2),Cisplatin,Cisplatin,2,0.5926346337871393,7926,0.78
+technical (Rep1 vs Rep2),CoCl2,CoCl2,1,0.3118259638467887,3328,0.92
+technical (Rep1 vs Rep2),CoCl2,CoCl2,2,0.27659795886384897,3335,0.94
+technical (Rep1 vs Rep2),Dabrafenib,Dabrafenib,1,0.4702665871308574,5047,0.96
+technical (Rep1 vs Rep2),Dabrafenib,Dabrafenib,2,0.45773463049407614,4745,0.92
+technical (Rep1 vs Rep2),Doxorubicin,Doxorubicin,1,0.610005402017938,9068,0.84
+technical (Rep1 vs Rep2),Doxorubicin,Doxorubicin,2,0.6229607848415345,9205,0.86
+technical (Rep1 vs Rep2),Trametinib,Trametinib,1,0.5422658525708928,4106,0.92
+technical (Rep1 vs Rep2),Trametinib,Trametinib,2,0.48945248008508857,3984,0.92
+"biological (Split1 vs Split2, same drug)",Acid,Acid,,0.6227076892383726,10272,0.92
+"biological (Split1 vs Split2, same drug)",Cisplatin,Cisplatin,,0.5133843949707633,9994,0.78
+"biological (Split1 vs Split2, same drug)",CoCl2,CoCl2,,0.09515703347339254,4883,0.58
+"biological (Split1 vs Split2, same drug)",Dabrafenib,Dabrafenib,,0.2584252504372325,6850,0.62
+"biological (Split1 vs Split2, same drug)",Doxorubicin,Doxorubicin,,0.5011415807948787,11813,0.74
+"biological (Split1 vs Split2, same drug)",Trametinib,Trametinib,,0.16370524574143075,5853,0.62
+different drugs (same starting population),Acid,Cisplatin,1v1,0.4134753316325206,10869,0.18
+different drugs (same starting population),Acid,Cisplatin,2v2,0.367700105254228,10051,0.18
+different drugs (same starting population),Acid,Cisplatin,1v2,0.4133443792028305,11134,0.18
+different drugs (same starting population),Acid,Cisplatin,2v1,0.3571491978592786,9786,0.18
+different drugs (same starting population),Acid,CoCl2,1v1,0.1303682988528651,9706,0.06
+different drugs (same starting population),Acid,CoCl2,2v2,0.04222393945015058,8168,0.04
+different drugs (same starting population),Acid,CoCl2,1v2,0.12265940759708788,9721,0.02
+different drugs (same starting population),Acid,CoCl2,2v1,0.03430125497656224,8169,0.08
+different drugs (same starting population),Acid,Dabrafenib,1v1,-0.04471839571904953,10708,0.0
+different drugs (same starting population),Acid,Dabrafenib,2v2,-0.13150636689823325,9137,0.02
+different drugs (same starting population),Acid,Dabrafenib,1v2,-0.0417957608851958,10559,0.02
+different drugs (same starting population),Acid,Dabrafenib,2v1,-0.13148625806912956,9313,0.0
+different drugs (same starting population),Acid,Doxorubicin,1v1,0.45404216132017056,11714,0.18
+different drugs (same starting population),Acid,Doxorubicin,2v2,0.42805181679537635,10855,0.22
+different drugs (same starting population),Acid,Doxorubicin,1v2,0.4535812243116093,11782,0.2
+different drugs (same starting population),Acid,Doxorubicin,2v1,0.4142271727584004,10805,0.18
+different drugs (same starting population),Acid,Trametinib,1v1,-0.08724270037410546,10389,0.06
+different drugs (same starting population),Acid,Trametinib,2v2,-0.18042283052240124,8818,0.0
+different drugs (same starting population),Acid,Trametinib,1v2,-0.08164761881607682,10311,0.0
+different drugs (same starting population),Acid,Trametinib,2v1,-0.17515135203760684,8890,0.06
+different drugs (same starting population),Cisplatin,CoCl2,1v1,0.0798851659660619,8454,0.06
+different drugs (same starting population),Cisplatin,CoCl2,2v2,0.12230601768866073,8849,0.08
+different drugs (same starting population),Cisplatin,CoCl2,1v2,0.08338270604548977,8496,0.06
+different drugs (same starting population),Cisplatin,CoCl2,2v1,0.1066468573257878,8862,0.06
+different drugs (same starting population),Cisplatin,Dabrafenib,1v1,-0.19195052617348446,9758,0.0
+different drugs (same starting population),Cisplatin,Dabrafenib,2v2,-0.1642392575132086,9910,0.0
+different drugs (same starting population),Cisplatin,Dabrafenib,1v2,-0.18499448902282595,9540,0.0
+different drugs (same starting population),Cisplatin,Dabrafenib,2v1,-0.17517379845687808,10107,0.0
+different drugs (same starting population),Cisplatin,Doxorubicin,1v1,0.4138124253179231,10949,0.32
+different drugs (same starting population),Cisplatin,Doxorubicin,2v2,0.4340330890809044,11290,0.28
+different drugs (same starting population),Cisplatin,Doxorubicin,1v2,0.41842209835489835,11063,0.32
+different drugs (same starting population),Cisplatin,Doxorubicin,2v1,0.42452792910356707,11229,0.26
+different drugs (same starting population),Cisplatin,Trametinib,1v1,-0.24638749981390107,9343,0.0
+different drugs (same starting population),Cisplatin,Trametinib,2v2,-0.20878613167364432,9616,0.0
+different drugs (same starting population),Cisplatin,Trametinib,1v2,-0.24330901990192494,9272,0.0
+different drugs (same starting population),Cisplatin,Trametinib,2v1,-0.21145432630169253,9699,0.0
+different drugs (same starting population),CoCl2,Dabrafenib,1v1,-0.29607687591993076,6842,0.0
+different drugs (same starting population),CoCl2,Dabrafenib,2v2,-0.30842240770044693,6562,0.04
+different drugs (same starting population),CoCl2,Dabrafenib,1v2,-0.3127938213467466,6565,0.02
+different drugs (same starting population),CoCl2,Dabrafenib,2v1,-0.2905683329672955,6817,0.02
+different drugs (same starting population),CoCl2,Doxorubicin,1v1,0.08048515098886037,9952,0.02
+different drugs (same starting population),CoCl2,Doxorubicin,2v2,0.09233783604675833,10056,0.04
+different drugs (same starting population),CoCl2,Doxorubicin,1v2,0.09213152987712428,10022,0.04
+different drugs (same starting population),CoCl2,Doxorubicin,2v1,0.0873320211357767,9977,0.02
+different drugs (same starting population),CoCl2,Trametinib,1v1,-0.3732676479889958,6130,0.0
+different drugs (same starting population),CoCl2,Trametinib,2v2,-0.39548379795664396,6033,0.02
+different drugs (same starting population),CoCl2,Trametinib,1v2,-0.3934171830392352,6022,0.0
+different drugs (same starting population),CoCl2,Trametinib,2v1,-0.38058647095704684,6169,0.02
+different drugs (same starting population),Dabrafenib,Doxorubicin,1v1,-0.07275185596872044,10886,0.0
+different drugs (same starting population),Dabrafenib,Doxorubicin,2v2,-0.05003865553795987,10799,0.0
+different drugs (same starting population),Dabrafenib,Doxorubicin,1v2,-0.06680393194865232,10986,0.0
+different drugs (same starting population),Dabrafenib,Doxorubicin,2v1,-0.06312815937234548,10709,0.0
+different drugs (same starting population),Dabrafenib,Trametinib,1v1,0.14618237352049704,6644,0.38
+different drugs (same starting population),Dabrafenib,Trametinib,2v2,0.13087351885577406,6342,0.48
+different drugs (same starting population),Dabrafenib,Trametinib,1v2,0.1484912052051642,6562,0.44
+different drugs (same starting population),Dabrafenib,Trametinib,2v1,0.13293613389522407,6439,0.48
+different drugs (same starting population),Doxorubicin,Trametinib,1v1,-0.12275288409157509,10546,0.02
+different drugs (same starting population),Doxorubicin,Trametinib,2v2,-0.10447544453680266,10583,0.0
+different drugs (same starting population),Doxorubicin,Trametinib,1v2,-0.11076241337018101,10466,0.0
+different drugs (same starting population),Doxorubicin,Trametinib,2v1,-0.11163358528959283,10653,0.02
