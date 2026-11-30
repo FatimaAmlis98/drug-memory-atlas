@@ -1,0 +1,31 @@
+{
+  "parameters": {
+    "whitelist_min_reads": 5,
+    "min_umi_per_cell_barcode": 2,
+    "top_n": 3,
+    "lane": "L001"
+  },
+  "sample": "Cisplatin",
+  "geo_cells": 11049,
+  "geo_cells_found_in_lane": 0.8925694632998461,
+  "top_clones": [
+    {
+      "clone_id": "L210499",
+      "bc": "TCCTACTTGATGTCGTGCAGGAAGAACAACACGATGTTCATGTGCAGGTACAGCTCCTACTCGTTCAAGT",
+      "purity": 0.8743455497382199,
+      "share_of_all_cells": 0.2675355235767943
+    },
+    {
+      "clone_id": "L45022",
+      "bc": "ACGTGCATGATGATCAAGATCACGAAGTCCATGTGGAAGTTCACCATCAAGATGAACTAGAACTTGACGT",
+      "purity": 0.8174171202375062,
+      "share_of_all_cells": 0.17250429903158657
+    },
+    {
+      "clone_id": "L303711",
+      "bc": "AGGTACTAGAGGAGGTTCTACTAGATGAACATGAGGAAGTACATGACCTGCATCATCATCTACTAGTGGT",
+      "purity": 0.8599003735990037,
+      "share_of_all_cells": 0.14299936645850303
+    }
+  ]
+}

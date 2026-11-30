@@ -83,7 +83,7 @@ Spearman correlation of log10 RPM over barcodes with ≥ 20 reads in the pair, p
 **The dominant cisplatin barcodes are three separate clones, not one multi-integration clone** (`cell_linkage_Cisplatin_*`):
 - 89% of GEO cisplatin cells were found in lane L001.
 - The three top barcodes are almost always in different cells. A few cells carry two or three of them, which is consistent with doublets.
-- Each barcode matches one GEO clone ID:
+- Each barcode matches one GEO clone ID: 82–87% of each clone's barcode-detected cells carry that barcode (`purity`).
 
 | GEO clone ID | Share of all cells | 10x read share | DLS005 gDNA read share |
 |---|---|---|---|
