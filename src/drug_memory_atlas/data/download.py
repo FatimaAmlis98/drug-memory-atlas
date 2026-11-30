@@ -80,9 +80,12 @@ def download(
     source_id: str | None = None,
     retries: int = 4,
     timeout: int = 120,
+    expected_size: int | None = None,
 ) -> DownloadResult:
     """Download ``url`` into ``dest_dir`` with resume and integrity checks.
 
+    ``expected_size`` (bytes), when given, is used instead of asking the server with HEAD, for
+    servers that do not answer HEAD but list file sizes elsewhere.
     Raises DownloadError when the file cannot be fetched or fails verification; it never
     returns an unverified file.
     """
@@ -91,7 +94,8 @@ def download(
     name = filename or url.rstrip("/").split("/")[-1].split("?")[0]
     final = dest_dir / name
     part = dest_dir / (name + ".part")
-    expected_size = _remote_size(url, timeout)
+    if expected_size is None:
+        expected_size = _remote_size(url, timeout)
 
     if final.exists():
         try:

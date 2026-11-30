@@ -1,0 +1,12 @@
+sample_a,sample_b,relation,reads_in_shared_barcodes,barcodes_shared
+DLS004_Cis_gDNA_Split1_Rep1,DLS004_Cis_gDNA_Split2_Rep1,"same experiment, same drug",0.9024641489656218,0.6892531260561
+DLS004_Cis_gDNA_Split1_Rep1,DLS004_CoCl2_gDNA_Split1_Rep1,"same experiment, different drug",0.5156776093926403,0.2705305846569787
+DLS004_Dab_gDNA_Split1_Rep1,DLS004_Tram_gDNA_Split1_Rep1,"same experiment, different drug",0.8123627886246891,0.46677257082340484
+DLS005_Cis_gDNA,DLS005_CoCl2_gDNA,"same experiment, different drug",0.8893770858689952,0.5463728191000918
+DLS005_Dab_gDNA,DLS005_Tram_gDNA,"same experiment, different drug",0.9172820781260971,0.5247148288973384
+DLS004_Acid_gDNA_Split1_Rep1,DLS005_Acid_gDNA,"different experiment, same drug",0.014485552849893302,0.005315328257434276
+DLS004_Cis_gDNA_Split1_Rep1,DLS005_Cis_gDNA,"different experiment, same drug",0.006389525239879305,0.004562352145995268
+DLS004_CoCl2_gDNA_Split1_Rep1,DLS005_CoCl2_gDNA,"different experiment, same drug",0.005363445982361458,0.007013201320132013
+DLS004_Dab_gDNA_Split1_Rep1,DLS005_Dab_gDNA,"different experiment, same drug",0.006812205152069188,0.005030447445062218
+DLS004_Dox_gDNA_Split1_Rep1,DLS005_Dox_gDNA,"different experiment, same drug",0.006255306414419665,0.004203389830508475
+DLS004_Tram_gDNA_Split1_Rep1,DLS005_Tram_gDNA,"different experiment, same drug",0.012795979986536971,0.0035702693930542034

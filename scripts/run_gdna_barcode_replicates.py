@@ -5,7 +5,8 @@ data.remote_zip (only these tables, not the 15 GB archive). Design per treatment
 CoCl2, dabrafenib, doxorubicin, trametinib):
   DLS004: Split1 and Split2 = independently treated populations (biological replicates), each
           sequenced twice (Rep1/Rep2 = technical replicates);
-  DLS005: one further sample per treatment (separate experiment).
+  DLS005: one sample per treatment, from the experiment the scRNA-seq was made from; an
+          independently barcoded population (see run_barcode_experiment_linkage.py).
 There is no untreated gDNA sample in this deposit, so fold change from baseline is not available.
 
 Questions:

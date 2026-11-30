@@ -70,6 +70,14 @@ Shares are of the total expression shift vector relative to the untreated cells;
 ## Update: replicate check with gDNA barcodes (2026-11-15)
 
 See `../GSE279162_gDNA/README.md`. The authors' gDNA barcode counts from an independent 12-arm experiment (two biological replicates per drug) show:
-- **CoCl2 is replicated.** One dominant clone in both independent splits and in a separate experiment, so the CoCl2 selection share has biological-replicate support.
-- **Cisplatin is not replicated.** No clone exceeds 1% in either 5 µM split. The cisplatin selection share above should be treated as specific to this experiment. A cisplatin dose difference (the paper uses "either 5 or 15 μM") is a plausible, unconfirmed explanation.
+- **CoCl2 is replicated.** One dominant clone in both independent splits and in DLS005. The clone differs between the two independently barcoded populations, but the pattern holds, so the CoCl2 selection share has biological-replicate support.
+- **Cisplatin is not replicated in an independent population.** No clone exceeds 1% in either 5 µM split. A cisplatin dose difference (the paper uses "either 5 or 15 μM") is a plausible, unconfirmed explanation.
+
+## Update: link to the barcode data (Science Data Bank, 2026-11-30)
+
+- **This scRNA-seq is the DLS005 experiment.** Each drug's top barcodes in the 10x cDNA library match those in the DLS005 gDNA from the same flask.
+- **The cisplatin collapse is confirmed by that gDNA.** It comes from three separate clones, L210499, L45022 and L303711:
+  - together they are 58% of all cells and 50% of the gDNA reads
+  - their barcodes occur in different cells, not as one multi-integration clone
+- So the cisplatin selection share above is real for this population, but holds in one barcoded population only. See `../GSE279162_gDNA/README.md` §3.
 - **Selection is drug-specific.** Selection is reproducible between independent splits of the same drug (top-50 overlap 0.58–0.92) but not across drugs.

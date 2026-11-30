@@ -1,0 +1,23 @@
+{
+  "parameters": {
+    "min_reads_shared": 20,
+    "top_n": 5,
+    "key_bp": 70
+  },
+  "sources": [
+    "sciencedb:10.57760/sciencedb.14653",
+    "figshare:25024463"
+  ],
+  "summary": {
+    "scidb_barcodes": 332256,
+    "scidb_barcodes_found_in_figshare": 0.10678512953866898,
+    "dls005_gDNA_reads_matched_in_figshare": {
+      "Acid": 0.9999952760164537,
+      "Cis": 0.9999951049901297,
+      "CoCl2": 0.9999979532598227,
+      "Dab": 0.9999971208745454,
+      "Dox": 0.999998925982817,
+      "Tram": 0.9999927847157003
+    }
+  }
+}

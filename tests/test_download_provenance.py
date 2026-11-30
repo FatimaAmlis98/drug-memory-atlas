@@ -120,3 +120,17 @@ def test_provenance_record_requires_existing_output(tmp_path):
     assert rec.output_sha256 == sha256_file(f)
     append_record(rec, tmp_path / "l.jsonl")
     assert read_ledger(tmp_path / "l.jsonl")[0]["parameters"] == {"k": 1}
+
+
+def test_expected_size_skips_head_and_is_enforced(server, tmp_path, monkeypatch):
+    root, base = server
+    (root / "s.txt").write_bytes(b"12345")
+    from drug_memory_atlas.data import download as dl
+
+    def no_head(*a, **k):
+        raise AssertionError("HEAD should not be sent when expected_size is given")
+
+    monkeypatch.setattr(dl, "_remote_size", no_head)
+    assert download(f"{base}/s.txt", tmp_path / "a", expected_size=5).path.read_bytes() == b"12345"
+    with pytest.raises(DownloadError, match="size"):
+        download(f"{base}/s.txt", tmp_path / "b", expected_size=6)
