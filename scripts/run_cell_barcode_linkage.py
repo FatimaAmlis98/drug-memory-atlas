@@ -16,8 +16,11 @@ Outputs: reports/statistical_results/GSE279162_gDNA/cell_linkage_<sample>_*.csv
 
 from __future__ import annotations
 
+import http.client
 import json
 import sys
+import time
+import urllib.error
 import urllib.request
 
 import pandas as pd
@@ -44,10 +47,31 @@ SAMPLES = {
 }
 
 
-def _lines(url: str):
-    with urllib.request.urlopen(url, timeout=600) as r:
-        for ln in r:
-            yield ln.rstrip(b"\n").decode()
+def _lines(url: str, retries: int = 8):
+    """Lines of a remote text file. A dropped or early-closed connection resumes from the last
+    complete line with an HTTP Range request; the total size is checked at the end."""
+    offset, attempt, total = 0, 0, None
+    while total is None or offset < total:
+        headers = {"Range": f"bytes={offset}-"}
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=600) as r:
+                if r.status != 206:
+                    raise RuntimeError("server ignored the Range request; cannot resume")
+                total = int(r.headers["Content-Range"].rsplit("/", 1)[1])
+                for ln in r:
+                    if not ln.endswith(b"\n") and offset + len(ln) < total:
+                        break  # connection closed mid-line: resume from this line's start
+                    offset += len(ln)
+                    yield ln.rstrip(b"\n").decode()
+        except (ConnectionError, TimeoutError, urllib.error.URLError, http.client.IncompleteRead) as e:
+            print(f"connection lost at byte {offset} ({e})")
+        if total is not None and offset >= total:
+            return
+        attempt += 1
+        if attempt > retries:
+            raise RuntimeError(f"gave up after {retries} resumes at byte {offset} of {total}")
+        print(f"resuming at byte {offset} (attempt {attempt}/{retries})")
+        time.sleep(min(60, 2**attempt))
 
 
 def main(argv: list[str]) -> int:
