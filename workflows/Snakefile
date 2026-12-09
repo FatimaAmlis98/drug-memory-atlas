@@ -33,6 +33,9 @@ rule all:
         f"{RES}/Oliveira2025/MSI/persistence_by_drug.csv",
         f"{RES}/pathways/pathway_evidence_levels.csv",
         f"{RES}/sensitivity_singlecell/decomposition_drop_dominant_clones.csv",
+        f"{RES}/GSE279162_gDNA/replicate_concordance.csv",
+        f"{RES}/GSE279162_gDNA/experiment_barcode_sharing.csv",
+        f"{RES}/GSE279162_gDNA/cell_linkage_Cisplatin_clone_to_barcode.csv",
         "reports/figures/fig5_pathway_persistence.png",
         "reports/tests_passed.txt",
 
@@ -99,6 +102,54 @@ rule gse279162_lineage:
         f"{RES}/GSE279162/decomposition_genes.csv.gz",
     shell:
         "{PY} scripts/run_gse279162_lineage.py"
+
+
+rule fetch_gse279162_barcodes:
+    # figshare 25024463 gDNA tables (~62 MB of a 15 GB archive, read with HTTP Range requests) and
+    # Science Data Bank 10.57760/sciencedb.14653 count tables (~424 MB); needs network access
+    input:
+        "scripts/fetch_gse279162_barcodes.py",
+    output:
+        touch("data/raw/gse279162_scidb_barcodes/.fetch_complete"),
+    shell:
+        "{PY} scripts/fetch_gse279162_barcodes.py"
+
+
+rule gdna_replicates:
+    input:
+        "data/raw/gse279162_scidb_barcodes/.fetch_complete",
+        f"{RES}/GSE279162/decomposition_summary.csv",  # also writes clone_diversity.csv, compared here
+        "scripts/run_gdna_barcode_replicates.py",
+    output:
+        f"{RES}/GSE279162_gDNA/replicate_concordance.csv",
+        f"{RES}/GSE279162_gDNA/diversity_by_replicate.csv",
+    shell:
+        "{PY} scripts/run_gdna_barcode_replicates.py"
+
+
+rule barcode_experiment_linkage:
+    input:
+        "data/raw/gse279162_scidb_barcodes/.fetch_complete",
+        "scripts/run_barcode_experiment_linkage.py",
+    output:
+        f"{RES}/GSE279162_gDNA/dls005_top_barcodes_10x_vs_gDNA.csv",
+        f"{RES}/GSE279162_gDNA/experiment_barcode_sharing.csv",
+    shell:
+        "{PY} scripts/run_barcode_experiment_linkage.py"
+
+
+rule cell_barcode_linkage:
+    # streams one lane of raw barcode reads (~580 MB, not stored) from Science Data Bank
+    # 10.57760/sciencedb.14654; the derived cell x barcode table is cached in data/processed/
+    input:
+        "data/raw/GSE279162/.download_complete",
+        f"{RES}/GSE279162_gDNA/dls005_top_barcodes_10x_vs_gDNA.csv",
+        "scripts/run_cell_barcode_linkage.py",
+    output:
+        f"{RES}/GSE279162_gDNA/cell_linkage_Cisplatin_clone_to_barcode.csv",
+        f"{RES}/GSE279162_gDNA/cell_linkage_Cisplatin_top_barcode_cooccurrence.csv",
+    shell:
+        "{PY} scripts/run_cell_barcode_linkage.py Cisplatin"
 
 
 rule gse253739_sequential:

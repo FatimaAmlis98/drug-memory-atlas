@@ -25,12 +25,15 @@ class RangeHandler(SimpleHTTPRequestHandler):
             self.send_error(404)
             return None
         if rng:
-            start = int(rng.split("=")[1].split("-")[0])
+            first, _, last = rng.split("=")[1].partition("-")
+            start = int(first)
+            end = min(int(last), len(data) - 1) if last else len(data) - 1
             if start >= len(data):
                 self.send_error(416)
                 return None
-            body = data[start:]
+            body = data[start : end + 1]
             self.send_response(206)
+            self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
         else:
             body = data
             self.send_response(200)
@@ -117,3 +120,17 @@ def test_provenance_record_requires_existing_output(tmp_path):
     assert rec.output_sha256 == sha256_file(f)
     append_record(rec, tmp_path / "l.jsonl")
     assert read_ledger(tmp_path / "l.jsonl")[0]["parameters"] == {"k": 1}
+
+
+def test_expected_size_skips_head_and_is_enforced(server, tmp_path, monkeypatch):
+    root, base = server
+    (root / "s.txt").write_bytes(b"12345")
+    from drug_memory_atlas.data import download as dl
+
+    def no_head(*a, **k):
+        raise AssertionError("HEAD should not be sent when expected_size is given")
+
+    monkeypatch.setattr(dl, "_remote_size", no_head)
+    assert download(f"{base}/s.txt", tmp_path / "a", expected_size=5).path.read_bytes() == b"12345"
+    with pytest.raises(DownloadError, match="size"):
+        download(f"{base}/s.txt", tmp_path / "b", expected_size=6)

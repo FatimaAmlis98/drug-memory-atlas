@@ -1,0 +1,6 @@
+,spearman,spearman,spearman,top50_overlap,top50_overlap,top50_overlap
+,median,min,max,median,min,max
+comparison,,,,,,
+"biological (Split1 vs Split2, same drug)",0.38,0.095,0.623,0.68,0.58,0.92
+different drugs (same starting population),-0.047,-0.395,0.454,0.02,0.0,0.48
+technical (Rep1 vs Rep2),0.518,0.277,0.628,0.89,0.72,0.96

@@ -1,0 +1,8 @@
+barcode_1,barcode_2,barcode_3,cells
+True,False,False,2545
+False,True,False,1570
+False,False,True,1370
+True,True,False,371
+True,False,True,250
+False,True,True,177
+True,True,True,106

@@ -35,6 +35,7 @@ This report follows the Phase 9 checklist of the master prompt. **It does not cl
 4. **Selection vs within-lineage change (exploratory).**
    - In every lineage-traced system, large changes in clonal composition coexist with expression shifts that are mostly within-lineage.
    - Where selection explains a sizeable share, it comes from 1–3 dominant clones; CoCl2 goes from 0.57 to 0.00 without its top clone.
+   - Replicate gDNA barcodes (two independent splits per drug) show selection is reproducible and drug-specific. CoCl2's dominant-clone selection replicates in two independently barcoded populations. Cisplatin's is confirmed by gDNA within the scRNA-seq experiment (three separate clones, 58% of cells) but is absent in the independent 5 µM population, so it holds in one barcoded population only.
 5. **No pathway is reproduced across independent studies (no E4).**
    - Two earlier versions of the analysis suggested otherwise; both were driven by a global, expression-dependent repression of annotated programs in the PDX DTP state (D15, D16).
    - This is reported as a methodological caution.
@@ -100,7 +101,13 @@ This report follows the Phase 9 checklist of the master prompt. **It does not cl
    - the untreated-control preprint (10.21203/rs.3.rs-11337829/v1)
    - Mfonfu et al. 2026 (only the abstract is available; Shi et al. 2026 has now been read in full)
 4. Check whether the gastro-oesophageal organoid data (10.1101/2025.07.29.667467) are public. That preprint independently reports NF-κB staying down after chemotherapy, matching the PDX E3 result.
-5. Optionally re-analyse the gDNA barcode counts (figshare) for GSE253739 and GSE279162, which give replicate-level clone abundance, to strengthen the selection analyses.
+5. ~~Re-analyse the gDNA barcode counts~~ Done for GSE279162 (`reports/statistical_results/GSE279162_gDNA/`):
+   - selection is reproducible and drug-specific;
+   - CoCl2 selection is replicated;
+   - the cisplatin selection is confirmed within the scRNA-seq experiment (DLS005) but absent in the independent 5 µM population;
+   - the two gDNA experiments are independently barcoded populations, and the scRNA-seq is DLS005.
+
+   scRNA-seq clone IDs were linked to barcode sequences for cisplatin only, by streaming one lane of the raw barcode reads (Science Data Bank 10.57760/sciencedb.14654); the other arms were not linked. GSE253739 gDNA (figshare 25021730) is raw reads only and was not processed.
 
 ## 7. Clean-environment check
 
