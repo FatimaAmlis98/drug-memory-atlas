@@ -20,7 +20,7 @@ rel = "statistical_results/pathways/pathway_evidence_levels.csv"
 ev = require(read_csv(rel), rel)
 levels = st.multiselect(
     "Evidence level",
-    sorted(ev.evidence_level.astype(str).unique()),
+    sorted(ev.evidence_level.dropna().astype(str).unique()),
     default=[x for x in ["E4", "E5"] if x in set(ev.evidence_level)],
 )
 st.dataframe(ev[ev.evidence_level.isin(levels)] if levels else ev, use_container_width=True, hide_index=True)
