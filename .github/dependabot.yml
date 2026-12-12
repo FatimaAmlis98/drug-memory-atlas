@@ -8,6 +8,11 @@ updates:
     groups:
       python-dependencies:
         patterns: ["*"]
+    ignore:
+      # pandas 3 changes astype(str) on missing values (NaN stays NaN instead of "nan"), which broke
+      # the app and can silently change condition labels in the analysis scripts. Port before upgrading.
+      - dependency-name: "pandas"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

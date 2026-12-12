@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-03
+**Last updated:** 2026-12-12
 
 ## Completed
 - **Phase 0:** inspected the repository. It started empty (branch `quirky-bell-n8w41z`). Python 3.13 is available; analysis packages are not installed yet.
@@ -27,7 +27,7 @@
   - DESeq2 wrapper, persistence metrics, lineage decomposition, clone bootstrap
   - BH FDR, replicate bootstrap, E0–E5 rules
   - CLI
-- **Tests:** 46 passing; `ruff check .` is clean.
+- **Tests:** 67 passing; `ruff check .` is clean.
 - **Data:**
   - GSE145356, GSE279162, GSE253739
   - Oliveira 2025 organoids, extracted from the 37 GB Zenodo archive by streaming (MD5 verified)
@@ -57,17 +57,21 @@
 - Publication figures 1–5 (`reports/figures/`, PNG and PDF)
 - Streamlit app (`streamlit run app/Home.py`; 7 pages, smoke-tested)
 - Manuscript framework with all sections filled (`reports/manuscript/manuscript_draft.md`)
+- Replicate-level clonal selection from GSE279162 gDNA barcodes, with barcode linkage to the single-cell data (PR #3)
 
 ## Next recommended action
 1. ~~Single-cell sensitivity analyses~~ Done (`reports/statistical_results/sensitivity_singlecell/`).
 2. ~~Figure legends~~ Done (`reports/figures/figure_legends.md`).
 3. ~~Snakemake workflow~~ Done (`workflows/Snakefile`); full end-to-end run on 2026-11-14 reproduced all 49 result tables (`reports/reproducibility_check.md`).
-4. **Final repository audit** (Part 9 of the master prompt):
-   - clean-environment install test
-   - README run instructions
+4. ~~Final repository audit~~ Done 2026-12-12 (`reports/repository_audit.md`): clean installs with uv and pip pass all
+   67 tests. The audit found that the pandas 3 bump (PR #4) broke CI on main; pandas is now held below 3.
+5. **Rerun GSE145356 (and ideally the full pipeline) under pydeseq2 0.7 / scanpy 1.12** (bumped in PR #4) and run
+   `scripts/compare_to_committed.py`, to confirm the committed results still reproduce. Needs network access to NCBI.
 
 ## Outstanding issues
 - Single-cell datasets have n = 1 per condition, so evidence there is exploratory.
 - No time-matched untreated controls in the single-cell data.
 - GSE253739: the methods give two trametinib doses (2.5 nM and 2.5 µM).
 - Su et al. 2026: no data accession located.
+- PR #4 moved pydeseq2 0.5.4 → 0.7.0 and scanpy 1.11.5 → 1.12.6; the committed result tables were produced with
+  the older versions and have not yet been regenerated with the new ones.
