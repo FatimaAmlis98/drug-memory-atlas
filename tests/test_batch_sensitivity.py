@@ -40,3 +40,17 @@ def test_attenuation_bounds(mod):
     assert b["max_corrected_projection"] == pytest.approx(0.25)
     assert not b["tipping_point_reachable"]
     assert mod.attenuation_bounds(0.3, 0.5)["tipping_point_reachable"]
+
+
+def test_thin_to_depth_hits_target_and_leaves_others():
+    spec = importlib.util.spec_from_file_location(
+        "depth_matched", SCRIPT.parent / "run_gse145356_depth_matched_batch.py"
+    )
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    rng = np.random.default_rng(1)
+    counts = pd.DataFrame(rng.poisson(200, size=(3, 2000)), index=["a", "b", "c"])
+    out = m.thin_to_depth(counts, ["a", "b"], target=100_000, rng=np.random.default_rng(2))
+    assert out.loc[["a", "b"]].sum(axis=1).between(98_000, 102_000).all()
+    assert out.loc["c"].equals(counts.loc["c"])
+    assert (out <= counts).all().all()

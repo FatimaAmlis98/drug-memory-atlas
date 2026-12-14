@@ -65,8 +65,13 @@
 3. ~~Snakemake workflow~~ Done (`workflows/Snakefile`); full end-to-end run on 2026-11-14 reproduced all 49 result tables (`reports/reproducibility_check.md`).
 4. ~~Final repository audit~~ Done 2026-12-12 (`reports/repository_audit.md`): clean installs with uv and pip pass all
    67 tests. The audit found that the pandas 3 bump (PR #4) broke CI on main; pandas is now held below 3.
-5. **Rerun GSE145356 (and ideally the full pipeline) under pydeseq2 0.7 / scanpy 1.12** (bumped in PR #4) and run
-   `scripts/compare_to_committed.py`, to confirm the committed results still reproduce. Needs network access to NCBI.
+5. ~~Rerun GSE145356 under pydeseq2 0.7~~ Done 2026-12-14: projection 0.1385 (CI 0.007–0.288) vs committed 0.1386.
+   49 of 58 tables identical; the 9 GSE145356 tables differ slightly (new pydeseq2) and are not yet re-committed.
+6. **Vehicle batch shift (D19):** the two vehicle groups differ along the DTP signature (0.49, not depth). The PDX claim is
+   now stated as relative to the time-matched vehicle. Decide whether to re-commit the GSE145356 tables from the
+   pydeseq2 0.7 run (needs NCBI access).
+7. Small fixes: `tabulate` missing from the lock (compare_to_committed crashes when printing); `dma audit` no longer
+   writes the `source_name` and `description` columns.
 
 ## Outstanding issues
 - Single-cell datasets have n = 1 per condition, so evidence there is exploratory.
@@ -75,5 +80,6 @@
 - Su et al. 2026: no data accession located.
 - PDX batch confound bounded (D18, `GSE145356/batch_sensitivity.json`): at most 0.23 under a common batch factor;
   0.66 relative to the batch-B on-drug (resistant) arm. The cross-batch vehicle contrast still needs the raw counts.
-- PR #4 moved pydeseq2 0.5.4 → 0.7.0 and scanpy 1.11.5 → 1.12.6; the committed result tables were produced with
-  the older versions and have not yet been regenerated with the new ones.
+- The committed GSE145356 tables were produced with pydeseq2 0.5.4; the 0.7.0 rerun reproduces the headline but the
+  tables themselves have not been regenerated in the repository.
+- PDX persistence is reference-dependent (D19): 0.14 vs the time-matched vehicle, about 0.55 vs the batch-A vehicle.

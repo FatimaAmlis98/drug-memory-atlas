@@ -27,6 +27,7 @@ rule all:
         f"{RES}/GSE145356/reversibility_summary.csv",
         f"{RES}/GSE145356/sensitivity.csv",
         f"{RES}/GSE145356/batch_sensitivity.csv",
+        f"{RES}/GSE145356/depth_matched_batch_check.csv",
         f"{RES}/GSE279162/decomposition_summary.csv",
         f"{RES}/GSE253739/clone_fate_concordance.csv",
         f"{RES}/Oliveira2025/persistence_by_drug.csv",
@@ -105,6 +106,17 @@ rule gse145356_batch_sensitivity:
         f"{RES}/GSE145356/batch_sensitivity.json",
     shell:
         "{PY} scripts/run_gse145356_batch_sensitivity.py"
+
+
+rule gse145356_depth_matched_batch:
+    input:
+        "data/raw/GSE145356/.download_complete",
+        "data/processed/GSE145356/sample_metadata.csv",
+        "scripts/run_gse145356_depth_matched_batch.py",
+    output:
+        f"{RES}/GSE145356/depth_matched_batch_check.csv",
+    shell:
+        "{PY} scripts/run_gse145356_depth_matched_batch.py"
 
 
 rule gse279162_lineage:
