@@ -65,6 +65,26 @@ Labels based on the persistence ratio alone ("persistent" 489, "opposite_directi
 3. **FOLFIRI regrowth keeps more of the signature (0.36) than CPT-11 alone (0.14).** This is exploratory. The FOLFIRI arm differs in drug (adds 5-FU/LV) and in vehicle (Saline rather than DMSO), and its DE contrast found only 5 FDR-significant genes, so it is not statistically established.
 4. **Long-term resistant tumours (continuous drug) keep 0.24.** That is less than the on-drug DTP state, so long-term resistance is not simply a frozen DTP state.
 
+## Batch sensitivity (`batch_sensitivity.csv`, `batch_sensitivity.json`, `scripts/run_gse145356_batch_sensitivity.py`; decision D18)
+
+The treatment effect is measured in batch A and the withdrawal effect in batch B, and batch is fully confounded with condition. Within-batch contrasts remove an additive batch shift but not a batch × treatment interaction, for example batch B compressing fold changes. That interaction cannot be estimated, so it is bounded with the other batch-B arms, each projected onto the same batch-A DTP signature (DESeq2 log2FC, 3,889 genes):
+
+| Batch-B arm | Projection | Cosine |
+|---|---|---|
+| CPT-11 regrowth vs DMSO (primary) | 0.10 | 0.31 |
+| FOLFIRI regrowth vs Saline (positive control) | 0.42 | 0.74 |
+| CPT-11 resistant, continuous drug, vs DMSO | 0.15 | 0.33 |
+| DMSO vs Saline (noise floor) | 0.00 | −0.01 |
+
+**What this shows**
+
+1. **Batch B can reproduce the DTP signature.** FOLFIRI regrowth, sequenced in the same batch, matches it with cosine 0.74. So batch B does not simply erase the treatment signature.
+2. **Tipping point.** For the CPT-11 regrowth projection to reach 0.5 ("persistent"), batch B would have to shrink fold changes by a factor of 5.2.
+3. **Cap from the positive control.** If batch B shrinks all fold changes by one common factor k, FOLFIRI's true projection is 0.42 k. If no arm keeps more than the full signature, k ≤ 2.4, so the corrected CPT-11 projection is at most **0.23**. Under this model the conclusion "largely reversed" holds.
+4. **Against an on-drug batch-B arm.** CPT-11 resistant tumours (on drug for 7 months) keep only 0.15 of the DTP signature. Measured against them, regrowth keeps 0.66. This bound needs no batch model, but it treats long-term resistance as the on-drug reference, which is a different state from DTP (§ Sensitivity analyses, point 4).
+
+**Still assumed.** The cap in point 3 assumes one common batch factor for all genes. A gene-specific interaction cannot be excluded with these data. The cross-batch vehicle contrast (CTRL in batch A vs DMSO in batch B, both DMSO-treated) estimates the batch shift directly. It is built into the script and runs once the raw counts are downloaded (it needs NCBI GEO access).
+
 ## Next steps
 
 - Pathway-level persistence analysis on the 179 persistent genes.

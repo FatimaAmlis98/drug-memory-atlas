@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-14
 
 ## Completed
 - **Phase 0:** inspected the repository. It started empty (branch `quirky-bell-n8w41z`). Python 3.13 is available; analysis packages are not installed yet.
@@ -73,5 +73,7 @@
 - No time-matched untreated controls in the single-cell data.
 - GSE253739: the methods give two trametinib doses (2.5 nM and 2.5 µM).
 - Su et al. 2026: no data accession located.
+- PDX batch confound bounded (D18, `GSE145356/batch_sensitivity.json`): at most 0.23 under a common batch factor;
+  0.66 relative to the batch-B on-drug (resistant) arm. The cross-batch vehicle contrast still needs the raw counts.
 - PR #4 moved pydeseq2 0.5.4 → 0.7.0 and scanpy 1.11.5 → 1.12.6; the committed result tables were produced with
   the older versions and have not yet been regenerated with the new ones.

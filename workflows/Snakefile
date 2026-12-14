@@ -26,6 +26,7 @@ rule all:
     input:
         f"{RES}/GSE145356/reversibility_summary.csv",
         f"{RES}/GSE145356/sensitivity.csv",
+        f"{RES}/GSE145356/batch_sensitivity.csv",
         f"{RES}/GSE279162/decomposition_summary.csv",
         f"{RES}/GSE253739/clone_fate_concordance.csv",
         f"{RES}/Oliveira2025/persistence_by_drug.csv",
@@ -90,6 +91,20 @@ rule gse145356_sensitivity:
         f"{RES}/GSE145356/sensitivity.csv",
     shell:
         "{PY} scripts/run_gse145356_sensitivity.py"
+
+
+rule gse145356_batch_sensitivity:
+    # Uses the committed DE tables; adds the cross-batch vehicle contrast when the raw counts are present.
+    input:
+        f"{RES}/GSE145356/de_CPT_DTP_vs_CTRL.csv.gz",
+        f"{RES}/GSE145356/de_CPT_REGROW_vs_DMSO.csv.gz",
+        "data/raw/GSE145356/.download_complete",
+        "scripts/run_gse145356_batch_sensitivity.py",
+    output:
+        f"{RES}/GSE145356/batch_sensitivity.csv",
+        f"{RES}/GSE145356/batch_sensitivity.json",
+    shell:
+        "{PY} scripts/run_gse145356_batch_sensitivity.py"
 
 
 rule gse279162_lineage:
