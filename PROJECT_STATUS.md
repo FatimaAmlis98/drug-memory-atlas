@@ -38,7 +38,7 @@
 
 | Study | Design | Persistence after drug-free interval (projection) | Selection vs within-lineage | Max evidence |
 |---|---|---|---|---|
-| GSE145356, CRC PDX (bulk, n = 3) | CPT-11 on drug → regrowth | 0.14 (CI 0.01–0.29; robust 0.06–0.18); 179 of 3,889 genes still significant | n/a | E3 (batch caveat) |
+| GSE145356, CRC PDX (bulk, n = 3) | CPT-11 on drug → regrowth | 0.14 (CI 0.01–0.29; robust 0.06–0.18); 179 of 3,942 genes still significant | n/a | E3 (batch caveat) |
 | Oliveira, MSS organoid, Exp 1 (2-week holiday) | 4 targeted inhibitors | Trametinib 0.42, MK-2206 0.41, KU 0.15, capivasertib ~0 | Selection ≤ 0.04 despite strong clonal selection (trametinib) | E2 |
 | Oliveira, MSI organoid, Exp 2 (3 weeks drug-free) | ERKi, oxaliplatin | ERKi 0.82–0.89; oxaliplatin 0.13 | Uninformative (~10 clones) | E2 |
 | Oliveira, MSS organoid, Exp 2 | ERKi, oxaliplatin | ERKi 0.24–0.45; oxaliplatin 0.50–0.94 | Uninformative (3–16 clones) | E2 |
@@ -65,21 +65,21 @@
 3. ~~Snakemake workflow~~ Done (`workflows/Snakefile`); full end-to-end run on 2026-11-14 reproduced all 49 result tables (`reports/reproducibility_check.md`).
 4. ~~Final repository audit~~ Done 2026-12-12 (`reports/repository_audit.md`): clean installs with uv and pip pass all
    67 tests. The audit found that the pandas 3 bump (PR #4) broke CI on main; pandas is now held below 3.
-5. ~~Rerun GSE145356 under pydeseq2 0.7~~ Done 2026-12-14: projection 0.1385 (CI 0.007–0.288) vs committed 0.1386.
-   49 of 58 tables identical; the 9 GSE145356 tables differ slightly (new pydeseq2) and are not yet re-committed.
+5. ~~Rerun GSE145356 under pydeseq2 0.7 / scanpy 1.12~~ Done 2026-12-14: the projection is unchanged at reported precision
+   (0.1385, CI 0.0065–0.2878; was 0.1386, CI 0.0081–0.2872) and the responsive gene set moved from 3,889 to 3,942 genes.
+   49 of 58 tables were identical; the 9 GSE145356 tables were regenerated and re-committed (PR #9). The other datasets
+   have not yet been rerun under the new versions.
 6. **Vehicle batch shift (D19):** the two vehicle groups differ along the DTP signature (0.49, not depth). The PDX claim is
-   now stated as relative to the time-matched vehicle. Decide whether to re-commit the GSE145356 tables from the
-   pydeseq2 0.7 run (needs NCBI access).
-7. Small fixes: `tabulate` missing from the lock (compare_to_committed crashes when printing); `dma audit` no longer
-   writes the `source_name` and `description` columns.
+   now stated as relative to the time-matched vehicle.
+7. ~~Small fixes~~ Done (PR #9): `tabulate` added to the lock; `dma audit` writes `source_name` and `description` again.
 
 ## Outstanding issues
 - Single-cell datasets have n = 1 per condition, so evidence there is exploratory.
 - No time-matched untreated controls in the single-cell data.
 - GSE253739: the methods give two trametinib doses (2.5 nM and 2.5 µM).
 - Su et al. 2026: no data accession located.
-- PDX batch confound bounded (D18, `GSE145356/batch_sensitivity.json`): at most 0.23 under a common batch factor;
-  0.66 relative to the batch-B on-drug (resistant) arm. The cross-batch vehicle contrast still needs the raw counts.
-- The committed GSE145356 tables were produced with pydeseq2 0.5.4; the 0.7.0 rerun reproduces the headline but the
-  tables themselves have not been regenerated in the repository.
+- PDX batch confound bounded (D18, `GSE145356/batch_sensitivity.json`): at most 0.22 under a common batch factor;
+  0.70 relative to the batch-B on-drug (resistant) arm. The cross-batch vehicle contrast is now computed; see D19 below.
+- PR #4 moved pydeseq2 0.5.4 → 0.7.0 and scanpy 1.11.5 → 1.12.6; GSE145356 has been regenerated with the new versions,
+  the other committed result tables were produced with the older versions and have not yet been regenerated.
 - PDX persistence is reference-dependent (D19): 0.14 vs the time-matched vehicle, about 0.55 vs the batch-A vehicle.

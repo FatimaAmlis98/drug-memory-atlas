@@ -27,7 +27,7 @@ This report follows the Phase 9 checklist of the master prompt. **It does not cl
    - None has RNA after a same-drug rechallenge.
 2. **CRC PDX, CPT-11 (E3).**
    - After regrowth, 0.14 of the on-treatment signature remains (95% CI 0.01–0.29). This is robust across checks (0.06–0.18), against a negative control of −0.01.
-   - 179 of 3,889 responsive genes remain significantly altered in the same direction.
+   - 179 of 3,942 responsive genes remain significantly altered in the same direction.
    - Proliferation programs reverse; TNF-α/NF-κB, hypoxia and apoptosis stay down.
 3. **CRC organoids (E2).**
    - After a drug-free interval, persistence ranges from about 0 (capivasertib) to about 0.9 (ERK inhibitor, MSI line). It is drug- **and** line-specific: oxaliplatin is 0.13 in MSI but 0.50–0.94 in MSS.

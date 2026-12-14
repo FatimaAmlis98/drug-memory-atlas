@@ -67,7 +67,7 @@ The figures use a validated colour palette: categorical slots 1–3 pass colour-
 ## Figure 3. CRC PDX (GSE145356): gene-level persistence and robustness
 
 **Legend.**
-- **(A)** For the 3,889 treatment-responsive genes: log2 fold change on CPT-11 (x) against log2 fold change after regrowth (y). Blue: the 179 genes still significant (FDR < 0.05) in the same direction. Dashed line: full persistence.
+- **(A)** For the 3,942 treatment-responsive genes: log2 fold change on CPT-11 (x) against log2 fold change after regrowth (y). Blue: the 179 genes still significant (FDR < 0.05) in the same direction. Dashed line: full persistence.
 - **(B)** Projection under alternative analysis choices:
   - gene-selection thresholds;
   - split-sample selection (genes chosen on 2 vs 2 tumours, effects estimated on held-out tumours);

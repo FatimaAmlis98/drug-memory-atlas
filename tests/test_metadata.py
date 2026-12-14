@@ -19,6 +19,8 @@ SOFT = """^SERIES = GSE1
 !Series_title = Test
 ^SAMPLE = GSM1
 !Sample_title = CTRL1
+!Sample_source_name_ch1 = Colorectal cancer
+!Sample_description = vehicle arm
 !Sample_characteristics_ch1 = treatment: DMSO
 !Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/x.txt.gz
 ^SAMPLE = GSM2
@@ -36,6 +38,17 @@ def test_parse_soft_and_sample_table():
     assert rows[0]["char_treatment"] == "DMSO"
     assert rows[1]["char_treatment_duration"] == "8 weeks"
     assert rows[1]["supplementary_files"] == ""  # NONE dropped
+    assert list(rows[0])[:6] == [
+        "accession",
+        "title",
+        "source_name",
+        "library_strategy",
+        "description",
+        "supplementary_files",
+    ]
+    assert rows[0]["source_name"] == "Colorectal cancer"
+    assert rows[0]["description"] == "vehicle arm"
+    assert rows[1]["source_name"] == "" and rows[1]["description"] == ""
 
 
 def test_mapping_assigns_and_preserves_original():
