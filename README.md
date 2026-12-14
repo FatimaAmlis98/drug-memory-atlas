@@ -12,7 +12,7 @@ An evidence-graded re-analysis of whether treatment-induced cancer cell states *
 
 | Question | Result | Evidence |
 |---|---|---|
-| How much of the on-treatment signature remains after withdrawal? | CRC PDX, CPT-11: **0.14** (95% CI 0.01–0.29). Organoids: about 0 to 0.9, depending on drug **and** line | E3 (PDX); E2 (organoids) |
+| How much of the on-treatment signature remains after withdrawal? | CRC PDX, CPT-11: **0.14** (95% CI 0.01–0.29) against a time-matched vehicle; about 0.55 against the other batch's vehicle (see D19). Organoids: about 0 to 0.9, depending on drug **and** line | E3 (PDX); E2 (organoids) |
 | Is the post-treatment shift clonal selection or state change? | Selection explains at most 0.27 of the expression shift (CoCl2: 0.53), even when clone diversity collapses | Exploratory |
 | Do pathways persist across independent studies? | **No pathway** persists in the same direction across studies, once a global expression shift is corrected | E3 at most |
 | Same-drug rechallenge? | No dataset has RNA after rechallenge. At the clone level, cisplatin → cisplatin selects like switching drugs. | Exploratory |
