@@ -21,7 +21,7 @@ On CPT-11, the PDX shows a **global repression of annotated program genes** [`gl
 
 | Contrast | Median statistic, Hallmark genes | Median statistic, other genes |
 |---|---|---|
-| On drug (DTP vs vehicle) | −0.62 | +0.14 |
+| On drug (DTP vs vehicle) | −0.61 | +0.14 |
 | After regrowth (vs vehicle) | −0.08 | +0.02 |
 
 Without D15 and D16, this global effect made nearly every Hallmark set look "persistently down". The global repression is itself a result: it is strong on drug and almost gone after regrowth. That is consistent with the gene-level projection of about 0.14 (`../GSE145356/`).
@@ -29,12 +29,14 @@ Without D15 and D16, this global effect made nearly every Hallmark set look "per
 ## Results
 
 **PDX CPT-11 (E3)**, all 50 Hallmark sets:
-- **3 persistent**, all down on drug and still down after regrowth:
-  - TNF-α signalling via NF-κB (NES −1.79 → −1.90)
-  - hypoxia (−1.72 → −1.54)
-  - apoptosis (−1.44 → −1.61)
-- **12 reversed**, including the proliferation and growth programs E2F targets, G2M checkpoint and mTORC1 signalling: repressed in the DTP state, recovered on regrowth.
-- 3 post-withdrawal-only, 3 opposite, 29 unchanged.
+- **4 persistent**:
+  - three down on drug and still down after regrowth:
+    - TNF-α signalling via NF-κB (NES −1.79 → −1.91)
+    - hypoxia (−1.70 → −1.54)
+    - apoptosis (−1.43 → −1.61)
+  - one up on drug and still up: pancreas beta cells (1.54 → 1.60). **Borderline:** its treatment FDR is 0.023 (0.058 under pydeseq2 0.5.4, when it was called post-withdrawal-only), so this call is threshold-sensitive.
+- **14 reversed**, including the proliferation and growth programs E2F targets, G2M checkpoint and mTORC1 signalling: repressed in the DTP state, recovered on regrowth.
+- 2 post-withdrawal-only, 2 opposite, 28 unchanged.
 
 **CRC organoids, Exp 1 (E2):**
 - **Trametinib:** oxidative phosphorylation up on drug and still up after the holiday (NES 2.07 → 1.88).
