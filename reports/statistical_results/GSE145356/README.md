@@ -85,7 +85,27 @@ The treatment effect is measured in batch A and the withdrawal effect in batch B
 
 **Still assumed.** The cap in point 3 assumes one common batch factor for all genes. A gene-specific interaction cannot be excluded with these data.
 
-**Cross-batch vehicle contrast** (CTRL in batch A vs DMSO in batch B, both DMSO-treated; `de_CTRL_vs_DMSO_cross_batch.csv.gz`). This estimates the batch shift directly. 5,349 of 25,936 genes differ (FDR < 0.05), and the shift lies along the DTP axis: projection −0.49 and cosine −0.65 on the DTP signature, so batch-B DMSO sits about half a signature towards DTP relative to batch-A CTRL. Batch A was sequenced about twice as deep (median 18.5M vs 9.6M reads), but a one-off depth-matched check (batch A binomially downsampled to 9.6M, 3 seeds; not part of the pipeline) left the shift at −0.44 to −0.46 (cosine about −0.63), so depth does not explain it. A cross-batch regrowth-vs-CTRL comparison would give about 0.55, almost all of it this shift, which is why every contrast here stays within one batch (D4). The shift is a large additive batch effect aligned with the signature; it is removed by the within-batch design but should be disclosed.
+The cross-batch vehicle contrast (CTRL in batch A vs DMSO in batch B, `de_CTRL_vs_DMSO_cross_batch.csv.gz`; 5,349 of 25,936 genes at FDR < 0.05) is now computed by the script; its interpretation is in § Vehicle batch shift below.
+
+## Vehicle batch shift (`depth_matched_batch_check.csv`, `scripts/run_gse145356_depth_matched_batch.py`; decision D19)
+
+With the raw counts downloaded (rerun of 2026-12-14, pydeseq2 0.7.0), the two DMSO vehicle groups can be compared across batches: CTRL (batch A) vs DMSO (batch B).
+
+| | Full depth | Batch A thinned to batch-B depth (3 seeds) |
+|---|---|---|
+| Vehicle genes at FDR < 0.05 (of ~25,000) | 5,349 | 4,866–4,925 |
+| Batch-B vehicle along the DTP signature (projection of DMSO_B − CTRL_A) | 0.49 (cosine 0.65) | 0.44–0.46 (cosine 0.63) |
+| Regrowth vs **batch-A** vehicle, projection | 0.59 | 0.54–0.58 |
+| Regrowth vs **batch-B** vehicle (primary, within batch) | 0.09 (log2FC; 0.14 on log2 CPM) | |
+
+**What this shows**
+
+1. **The batch-B vehicle tumours already sit about halfway along the DTP axis** relative to the batch-A vehicle tumours, and the shift is strongly aligned with the treatment signature (cosine 0.65).
+2. **Sequencing depth does not explain it.** Batch A has about twice the reads (median 18.5M vs 9.6M), but thinning it to batch-B depth changes the shift by only about 0.04.
+3. **The persistence estimate depends on which vehicle is the reference.** Against the time-matched, same-batch vehicle (the primary design, D4), regrowth keeps 0.09–0.14 of the signature. Against the batch-A vehicle, it keeps about 0.55–0.59, above the 0.5 "persistent" threshold. The difference is almost exactly the vehicle shift.
+4. **The cause cannot be told apart with these data.** The shift could be a technical batch effect other than depth (library preparation, sequencing run), which the within-batch design removes, or a real difference between the vehicle groups (for example tumour age or size at harvest), which would mean part of the "DTP signature" is not specific to the drug. Batch and condition are fully confounded, so neither can be excluded.
+
+**Consequence for the claim.** "Largely reversed" holds **relative to a time-matched vehicle sequenced alongside the regrowth tumours**, and that is the comparison the design supports. It is not a reference-free statement: against the on-treatment experiment's own vehicle, the same data would read as persistent. Main text, abstract and README now say so; the evidence level stays E3 within this study, flagged as reference-dependent.
 
 ## Next steps
 
