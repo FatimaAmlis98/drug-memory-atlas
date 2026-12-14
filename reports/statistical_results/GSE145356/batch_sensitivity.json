@@ -1,0 +1,11 @@
+{
+  "tipping_point_k": 5.212196621628172,
+  "max_k_from_positive_control": 2.393381916405636,
+  "max_corrected_projection": 0.22959436204634182,
+  "tipping_point_reachable": false,
+  "regrowth_relative_to_resistant": 0.6618780562179742,
+  "cross_batch_vehicle": {
+    "status": "skipped: raw counts not downloaded (run the GSE145356 download step)"
+  },
+  "scale": "DESeq2 log2FC over the primary treatment-responsive genes"
+}
