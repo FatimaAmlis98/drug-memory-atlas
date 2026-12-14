@@ -43,7 +43,7 @@
 | Oliveira, MSI organoid, Exp 2 (3 weeks drug-free) | ERKi, oxaliplatin | ERKi 0.82–0.89; oxaliplatin 0.13 | Uninformative (~10 clones) | E2 |
 | Oliveira, MSS organoid, Exp 2 | ERKi, oxaliplatin | ERKi 0.24–0.45; oxaliplatin 0.50–0.94 | Uninformative (3–16 clones) | E2 |
 | GSE279162, melanoma (n = 1/arm) | Cisplatin/doxorubicin + 2-week holiday | Shift 7–10 vs noise 2.0 (no on-drug sample) | Selection 0.27 (cisplatin), 0.01 (doxorubicin) | E2 |
-| Pathways (Hallmark; D15–D16 corrected) | PDX + organoids | PDX: TNF-α/NF-κB, hypoxia, apoptosis persistently down (E3); proliferation programs reversed. Organoid: OXPHOS up (trametinib), hypoxia up (MK-2206). **No E4.** | | E3 |
+| Pathways (Hallmark; D15–D16 corrected) | PDX + organoids | PDX: TNF-α/NF-κB, hypoxia, apoptosis persistently down (E3), plus pancreas beta cells persistently up (E3, borderline); proliferation programs reversed. Organoid: OXPHOS up (trametinib), hypoxia up (MK-2206). **No E4.** | | E3 |
 | GSE253739, melanoma sequential (n = 1) | Round 1 → round 2, incl. cisplatin → cisplatin | n/a (no untreated sample) | Selection −0.12 to 0.22; fates concordant after cisplatin, drug-specific after DabTram | exploratory |
 
 **Pattern so far (descriptive):**
