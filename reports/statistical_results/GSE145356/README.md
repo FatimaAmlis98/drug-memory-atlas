@@ -13,28 +13,28 @@ Each effect is estimated with DESeq2 within its own batch, against its own vehic
 
 ## Results
 
-**Treatment response.** 8,289 genes change on treatment (FDR < 0.05). The persistence ratio was computed for 3,889 of them: those with FDR < 0.05, |log2FC| ≥ 1 and |z| ≥ 3.
+**Treatment response.** 8,353 genes change on treatment (FDR < 0.05). The persistence ratio was computed for 3,942 of them: those with FDR < 0.05, |log2FC| ≥ 1 and |z| ≥ 3.
 
 **After regrowth, most of the treatment response does not persist.**
 
-| Measure (over the 3,889 genes) | Estimate | 95% CI (tumour-level bootstrap) |
+| Measure (over the 3,942 genes) | Estimate | 95% CI (tumour-level bootstrap) |
 |---|---|---|
 | Projection: share of the treatment signature still present | 0.14 | 0.01–0.29 |
 | Residual fraction (‖β_wd‖ / ‖β_treat‖) | 0.31 | 0.30–0.48 |
 | Cosine (direction agreement) | 0.45 | 0.02–0.61 |
 
-These are calculated on log2 CPM. Using the DESeq2 fold changes instead gives a projection of 0.10, a residual fraction of 0.31 and a cosine of 0.31.
+These are calculated on log2 CPM. Using the DESeq2 fold changes instead gives a projection of 0.09, a residual fraction of 0.30 and a cosine of 0.29.
 
 **Gene level.**
-- **179 genes (4.6%)** remain significantly altered (FDR < 0.05) in the **same** direction after regrowth.
+- **179 genes (4.5%)** remain significantly altered (FDR < 0.05) in the **same** direction after regrowth.
 - **7** are significantly altered in the opposite direction.
-- The other 3,703 are not significantly different from vehicle after regrowth.
+- The other 3,756 are not significantly different from vehicle after regrowth.
 
-Labels based on the persistence ratio alone ("persistent" 489, "opposite_direction" 1,223) include a lot of noise in β_wd. **Use the significance-based count above, not those labels.**
+Labels based on the persistence ratio alone ("persistent" 491, "opposite_direction" 1,251) include a lot of noise in β_wd. **Use the significance-based count above, not those labels.**
 
 ## Interpretation
 
-- **Directly supported:** in this PDX model, the transcriptional state induced by CPT-11 is largely reversed once tumours regrow after the drug is stopped. A small residual component remains: about 10–14% of the signature by projection, and 179 genes that are still significant.
+- **Directly supported:** in this PDX model, the transcriptional state induced by CPT-11 is largely reversed once tumours regrow after the drug is stopped. A small residual component remains: about 9–14% of the signature by projection, and 179 genes that are still significant.
 - This agrees with the authors' conclusion that the DTP state is reversible, reached here by an independent quantitative route.
 - **Evidence level:** the 179 genes reach **E3 within this study**: two or more biological replicates, FDR control and a vehicle reference. That comes with the batch caveat below. Cross-study support (E4) has not been assessed yet.
 
@@ -54,36 +54,38 @@ Labels based on the persistence ratio alone ("persistent" 489, "opposite_directi
 | Leave one tumour out (13 tumours) | 0.06–0.18 (the lowest is from dropping one DMSO tumour, GSM4315311) |
 | Split-sample selection (select on 2 vs 2 tumours, estimate on held-out tumours) | 0.12–0.17, so the winner's-curse bias is small |
 | Regrowth vs pooled DMSO + Saline vehicle | 0.13 |
-| **Negative control:** DMSO vs Saline (two vehicles) | **−0.01** (residual fraction 0.24, cosine −0.06) |
+| **Negative control:** DMSO vs Saline (two vehicles) | **−0.01** (residual fraction 0.25, cosine −0.06) |
 | FOLFIRI regrowth vs Saline | 0.36 |
 | CPT-11 resistant (continuous treatment, 7 months) vs DMSO | 0.24 |
 
 **What this changes**
 
 1. **Projection is robust.** The small residual CPT-11 signature after regrowth (about 0.1–0.2) does not depend on thresholds, on any single tumour, or on the choice of vehicle.
-2. **The residual fraction mostly measures noise.** Two vehicle groups that should not differ already give 0.24. So the 0.31 for regrowth is mostly noise, and the residual fraction should not be reported as a persistence measure for n = 3 groups. **Projection and the significance-based gene count are the measures to use.**
-3. **FOLFIRI regrowth keeps more of the signature (0.36) than CPT-11 alone (0.14).** This is exploratory. The FOLFIRI arm differs in drug (adds 5-FU/LV) and in vehicle (Saline rather than DMSO), and its DE contrast found only 5 FDR-significant genes, so it is not statistically established.
+2. **The residual fraction mostly measures noise.** Two vehicle groups that should not differ already give 0.25. So the 0.31 for regrowth is mostly noise, and the residual fraction should not be reported as a persistence measure for n = 3 groups. **Projection and the significance-based gene count are the measures to use.**
+3. **FOLFIRI regrowth keeps more of the signature (0.36) than CPT-11 alone (0.14).** This is exploratory. The FOLFIRI arm differs in drug (adds 5-FU/LV) and in vehicle (Saline rather than DMSO), and its DE contrast found only 6 FDR-significant genes, so it is not statistically established.
 4. **Long-term resistant tumours (continuous drug) keep 0.24.** That is less than the on-drug DTP state, so long-term resistance is not simply a frozen DTP state.
 
 ## Batch sensitivity (`batch_sensitivity.csv`, `batch_sensitivity.json`, `scripts/run_gse145356_batch_sensitivity.py`; decision D18)
 
-The treatment effect is measured in batch A and the withdrawal effect in batch B, and batch is fully confounded with condition. Within-batch contrasts remove an additive batch shift but not a batch × treatment interaction, for example batch B compressing fold changes. That interaction cannot be estimated, so it is bounded with the other batch-B arms, each projected onto the same batch-A DTP signature (DESeq2 log2FC, 3,889 genes):
+The treatment effect is measured in batch A and the withdrawal effect in batch B, and batch is fully confounded with condition. Within-batch contrasts remove an additive batch shift but not a batch × treatment interaction, for example batch B compressing fold changes. That interaction cannot be estimated, so it is bounded with the other batch-B arms, each projected onto the same batch-A DTP signature (DESeq2 log2FC, 3,942 genes):
 
 | Batch-B arm | Projection | Cosine |
 |---|---|---|
-| CPT-11 regrowth vs DMSO (primary) | 0.10 | 0.31 |
+| CPT-11 regrowth vs DMSO (primary) | 0.09 | 0.29 |
 | FOLFIRI regrowth vs Saline (positive control) | 0.42 | 0.74 |
-| CPT-11 resistant, continuous drug, vs DMSO | 0.15 | 0.33 |
+| CPT-11 resistant, continuous drug, vs DMSO | 0.13 | 0.30 |
 | DMSO vs Saline (noise floor) | 0.00 | −0.01 |
 
 **What this shows**
 
 1. **Batch B can reproduce the DTP signature.** FOLFIRI regrowth, sequenced in the same batch, matches it with cosine 0.74. So batch B does not simply erase the treatment signature.
-2. **Tipping point.** For the CPT-11 regrowth projection to reach 0.5 ("persistent"), batch B would have to shrink fold changes by a factor of 5.2.
-3. **Cap from the positive control.** If batch B shrinks all fold changes by one common factor k, FOLFIRI's true projection is 0.42 k. If no arm keeps more than the full signature, k ≤ 2.4, so the corrected CPT-11 projection is at most **0.23**. Under this model the conclusion "largely reversed" holds.
-4. **Against an on-drug batch-B arm.** CPT-11 resistant tumours (on drug for 7 months) keep only 0.15 of the DTP signature. Measured against them, regrowth keeps 0.66. This bound needs no batch model, but it treats long-term resistance as the on-drug reference, which is a different state from DTP (§ Sensitivity analyses, point 4).
+2. **Tipping point.** For the CPT-11 regrowth projection to reach 0.5 ("persistent"), batch B would have to shrink fold changes by a factor of 5.6.
+3. **Cap from the positive control.** If batch B shrinks all fold changes by one common factor k, FOLFIRI's true projection is 0.42 k. If no arm keeps more than the full signature, k ≤ 2.4, so the corrected CPT-11 projection is at most **0.22**. Under this model the conclusion "largely reversed" holds.
+4. **Against an on-drug batch-B arm.** CPT-11 resistant tumours (on drug for 7 months) keep only 0.13 of the DTP signature. Measured against them, regrowth keeps 0.70. This bound needs no batch model, but it treats long-term resistance as the on-drug reference, which is a different state from DTP (§ Sensitivity analyses, point 4).
 
-**Still assumed.** The cap in point 3 assumes one common batch factor for all genes. A gene-specific interaction cannot be excluded with these data. The cross-batch vehicle contrast (CTRL in batch A vs DMSO in batch B, both DMSO-treated) estimates the batch shift directly. It is built into the script and runs once the raw counts are downloaded (it needs NCBI GEO access).
+**Still assumed.** The cap in point 3 assumes one common batch factor for all genes. A gene-specific interaction cannot be excluded with these data.
+
+**Cross-batch vehicle contrast** (CTRL in batch A vs DMSO in batch B, both DMSO-treated; `de_CTRL_vs_DMSO_cross_batch.csv.gz`). This estimates the batch shift directly. 5,349 of 25,936 genes differ (FDR < 0.05), and the shift lies along the DTP axis: projection −0.49 and cosine −0.65 on the DTP signature, so batch-B DMSO sits about half a signature towards DTP relative to batch-A CTRL. Batch A was sequenced about twice as deep (median 18.5M vs 9.6M reads), but a one-off depth-matched check (batch A binomially downsampled to 9.6M, 3 seeds; not part of the pipeline) left the shift at −0.44 to −0.46 (cosine about −0.63), so depth does not explain it. A cross-batch regrowth-vs-CTRL comparison would give about 0.55, almost all of it this shift, which is why every contrast here stays within one batch (D4). The shift is a large additive batch effect aligned with the signature; it is removed by the within-batch design but should be disclosed.
 
 ## Next steps
 

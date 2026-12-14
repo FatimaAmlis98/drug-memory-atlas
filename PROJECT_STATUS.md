@@ -38,7 +38,7 @@
 
 | Study | Design | Persistence after drug-free interval (projection) | Selection vs within-lineage | Max evidence |
 |---|---|---|---|---|
-| GSE145356, CRC PDX (bulk, n = 3) | CPT-11 on drug → regrowth | 0.14 (CI 0.01–0.29; robust 0.06–0.18); 179 of 3,889 genes still significant | n/a | E3 (batch caveat) |
+| GSE145356, CRC PDX (bulk, n = 3) | CPT-11 on drug → regrowth | 0.14 (CI 0.01–0.29; robust 0.06–0.18); 179 of 3,942 genes still significant | n/a | E3 (batch caveat) |
 | Oliveira, MSS organoid, Exp 1 (2-week holiday) | 4 targeted inhibitors | Trametinib 0.42, MK-2206 0.41, KU 0.15, capivasertib ~0 | Selection ≤ 0.04 despite strong clonal selection (trametinib) | E2 |
 | Oliveira, MSI organoid, Exp 2 (3 weeks drug-free) | ERKi, oxaliplatin | ERKi 0.82–0.89; oxaliplatin 0.13 | Uninformative (~10 clones) | E2 |
 | Oliveira, MSS organoid, Exp 2 | ERKi, oxaliplatin | ERKi 0.24–0.45; oxaliplatin 0.50–0.94 | Uninformative (3–16 clones) | E2 |
@@ -65,15 +65,17 @@
 3. ~~Snakemake workflow~~ Done (`workflows/Snakefile`); full end-to-end run on 2026-11-14 reproduced all 49 result tables (`reports/reproducibility_check.md`).
 4. ~~Final repository audit~~ Done 2026-12-12 (`reports/repository_audit.md`): clean installs with uv and pip pass all
    67 tests. The audit found that the pandas 3 bump (PR #4) broke CI on main; pandas is now held below 3.
-5. **Rerun GSE145356 (and ideally the full pipeline) under pydeseq2 0.7 / scanpy 1.12** (bumped in PR #4) and run
-   `scripts/compare_to_committed.py`, to confirm the committed results still reproduce. Needs network access to NCBI.
+5. ~~Rerun GSE145356 under pydeseq2 0.7 / scanpy 1.12~~ Done 2026-12-14: the projection is unchanged at reported precision
+   (0.1385, CI 0.0065–0.2878; was 0.1386, CI 0.0081–0.2872) and the responsive gene set moved from 3,889 to 3,942 genes.
+   The other datasets have not yet been rerun under the new versions.
 
 ## Outstanding issues
 - Single-cell datasets have n = 1 per condition, so evidence there is exploratory.
 - No time-matched untreated controls in the single-cell data.
 - GSE253739: the methods give two trametinib doses (2.5 nM and 2.5 µM).
 - Su et al. 2026: no data accession located.
-- PDX batch confound bounded (D18, `GSE145356/batch_sensitivity.json`): at most 0.23 under a common batch factor;
-  0.66 relative to the batch-B on-drug (resistant) arm. The cross-batch vehicle contrast still needs the raw counts.
-- PR #4 moved pydeseq2 0.5.4 → 0.7.0 and scanpy 1.11.5 → 1.12.6; the committed result tables were produced with
-  the older versions and have not yet been regenerated with the new ones.
+- PDX batch confound bounded (D18, `GSE145356/batch_sensitivity.json`): at most 0.22 under a common batch factor;
+  0.70 relative to the batch-B on-drug (resistant) arm. The cross-batch vehicle contrast shows a large batch shift along the
+  DTP axis (projection −0.49, cosine −0.65) that depth matching does not remove; within-batch contrasts (D4) cancel it.
+- PR #4 moved pydeseq2 0.5.4 → 0.7.0 and scanpy 1.11.5 → 1.12.6; GSE145356 has been regenerated with the new versions,
+  the other committed result tables were produced with the older versions and have not yet been regenerated.
