@@ -31,12 +31,12 @@
     "n_boot": 2000,
     "seed": 20261103
   },
-  "n_treatment_responsive_genes": 3889,
+  "n_treatment_responsive_genes": 3942,
   "persistence_calls": {
-    "opposite_direction": 1223,
-    "reversed": 1145,
-    "partial": 1032,
-    "persistent": 489
+    "opposite_direction": 1251,
+    "reversed": 1163,
+    "partial": 1037,
+    "persistent": 491
   },
   "persistent_with_significant_withdrawal_effect": 134,
   "notes": [

@@ -48,7 +48,9 @@ def sample_table(samples: list[dict[str, list[str]]]) -> list[dict[str, str]]:
         row = {
             "accession": s["accession"][0],
             "title": "; ".join(s.get("title", [])),
+            "source_name": "; ".join(s.get("source_name_ch1", [])),
             "library_strategy": "; ".join(s.get("library_strategy", [])),
+            "description": "; ".join(s.get("description", [])),
             "supplementary_files": " | ".join(
                 v for k, vals in s.items() if k.startswith("supplementary_file") for v in vals if v != "NONE"
             ),
