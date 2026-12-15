@@ -149,10 +149,12 @@
 | Item | Size | Needed for |
 |---|---|---|
 | GSE145356 HTSeq counts | under 5 MB | Primary replicated analysis |
-| GSE279162 10x matrices | about 100–300 MB (to measure) | Secondary |
-| GSE253739 10x matrices | about 200–400 MB (to measure) | Secondary |
+| GSE279162 10x matrices (27 files, 9 samples) | 763 MB | Secondary |
+| GSE253739 10x matrices (36 files, 12 samples) | 643 MB | Secondary |
 | figshare `FeatureReference_filtered.csv` (cell-to-clone) | 36 MB | GSE253739 lineage |
 | Science Data Bank barcode output (GSE279162; 10.57760/sciencedb.14653, counts 424 MB; .14654, raw reads 35 GB) | 424 MB used | GSE279162 lineage |
 | **Zenodo 11058999** | **37.4 GB** | Primary organoid analysis |
 
-**Recommendation:** start with everything except the Zenodo archive (well under 1 GB in total). Build and test the pipeline on GSE145356 first, because it is the only replicated dataset. Handle the 37 GB organoid archive as a separate, deliberate step, after checking disk space, or on a machine with enough local storage.
+Sizes of the GEO files were measured from the server on 2026-12-15.
+
+**Recommendation:** start with everything except the Zenodo archive (about 1.9 GB in total). Build and test the pipeline on GSE145356 first, because it is the only replicated dataset. Handle the 37 GB organoid archive as a separate, deliberate step, after checking disk space, or on a machine with enough local storage.
