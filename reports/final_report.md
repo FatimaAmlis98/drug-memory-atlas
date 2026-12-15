@@ -1,8 +1,8 @@
 # Final Report: Drug Memory Atlas
 
-**Date:** 2026-11-08. **Branch:** `quirky-bell-n8w41z`.
+**Date:** 2026-11-08 (later updates are marked with their dates).
 
-This report follows the Phase 9 checklist of the master prompt. **It does not claim the work is publication-ready:** see §5 and §6.
+This report summarises what was implemented, what was found and at what evidence level, and what remains open. **It does not claim the work is publication-ready:** see §5 and §6.
 
 ## 1. Implemented functionality
 
@@ -16,7 +16,6 @@ This report follows the Phase 9 checklist of the master prompt. **It does not cl
 | Workflow | `workflows/Snakefile` | Explicit inputs and outputs per stage; run end to end with Snakemake 9.1.1 (all 49 result tables reproduced) |
 | Figures | `reports/figures/` | 5 figures (PNG and PDF); validated colour palette; legends in `figure_legends.md` |
 | App | `app/` | Streamlit, 7 pages, reads result files only, states when an analysis is unavailable |
-| Manuscript framework | `reports/manuscript/manuscript_draft.md` | Every number cites its source file |
 | Documentation | `README.md`, `docs/methodology.md`, `docs/analysis_decisions.md` (D1–D17), `PROJECT_STATUS.md` | |
 
 ## 2. Scientific findings (with evidence level)
@@ -97,7 +96,7 @@ This report follows the Phase 9 checklist of the master prompt. **It does not cl
 
 1. ~~Run the Snakemake workflow end to end~~ Done 2026-11-14: all 20 jobs completed and all 49 result tables reproduced exactly (`reports/reproducibility_check.md`). Not yet repeated on a different machine.
 2. ~~Documented literature search~~ Done 2026-11-14 (`reports/novelty/systematic_search/`). It found 17 new relevant studies and lowered the novelty rating to 3.5/10 (see the novelty assessment, revision 3).
-3. ~~Read the closest new studies~~ Done for the 4 open-access ones (positioning in the novelty assessment, §10.1, and the manuscript discussion). Still to read:
+3. ~~Read the closest new studies~~ Done for the 4 open-access ones (positioning in the novelty assessment, §10.1). Still to read:
    - the untreated-control preprint (10.21203/rs.3.rs-11337829/v1)
    - Mfonfu et al. 2026 (only the abstract is available; Shi et al. 2026 has now been read in full)
 4. Check whether the gastro-oesophageal organoid data (10.1101/2025.07.29.667467) are public. That preprint independently reports NF-κB staying down after chemotherapy, matching the PDX E3 result.

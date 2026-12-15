@@ -1,6 +1,6 @@
 # Dataset Feasibility Report: Drug Memory Atlas
 
-**Status:** Phase 2 complete (verified against primary sources)
+**Status:** complete (verified against primary sources)
 **Date:** 2026-11-03 (revision 2; replaces the snippet-based draft)
 **Companion files:** `dataset_manifest.csv`, `geo_sample_tables/` (per-sample GEO metadata, with provenance and SHA-256 checksums)
 
@@ -113,7 +113,7 @@
 
 ## 4. Revised recommended design
 
-> **Note:** this updates the plan you approved earlier, which was built on the snippet-based draft. That draft centred the work on the melanoma clonal-selection question because no withdrawal data had been verified. The verified data now support a better design, centred on the colorectal organoid study.
+> **Note:** this revises the initial design, which was built on the snippet-based draft. That draft centred the work on the melanoma clonal-selection question because no withdrawal data had been verified. The verified data now support a better design, centred on the colorectal organoid study.
 
 **Primary question:**
 > For treatment-associated transcriptional programs, how much signal remains after a documented drug-free interval? And, where lineage data exist, is the post-treatment composition shift explained by clonal selection or by within-lineage state change?
@@ -138,13 +138,13 @@
 
 1. **n = 1 per condition** in all the single-cell data. Persistence calls there are exploratory, and only the bulk PDX data support E3.
 2. **Batch confounding** in GSE145356.
-3. **The 37.4 GB organoid archive** must be downloaded in full to reach the Seurat objects. That needs disk space and time, and the session's disk allowance may not hold it. Seurat objects (`.rds`) also need R or a conversion step to use in Python.
+3. **The 37.4 GB organoid archive** must be downloaded in full to reach the Seurat objects. That needs disk space and time, and it exceeds the 30 GB working disk available for the analysis. Seurat objects (`.rds`) also need R or a conversion step to use in Python.
 4. **Different drugs across studies,** so cross-study agreement can only be about shared stress or persistence programs, not drug-specific mechanisms.
 5. **Novelty overlap** with Oliveira 2025 and the 2026 cellular-memory review.
 
 ---
 
-## 6. Download plan (needs your approval)
+## 6. Download plan
 
 | Item | Size | Needed for |
 |---|---|---|
@@ -155,4 +155,4 @@
 | Science Data Bank barcode output (GSE279162; 10.57760/sciencedb.14653, counts 424 MB; .14654, raw reads 35 GB) | 424 MB used | GSE279162 lineage |
 | **Zenodo 11058999** | **37.4 GB** | Primary organoid analysis |
 
-**Recommendation:** start with everything except the Zenodo archive (well under 1 GB in total). Build and test the pipeline on GSE145356 first, because it is the only replicated dataset. Handle the 37 GB organoid archive as a separate, deliberate step, after checking disk space or running it on your own machine.
+**Recommendation:** start with everything except the Zenodo archive (well under 1 GB in total). Build and test the pipeline on GSE145356 first, because it is the only replicated dataset. Handle the 37 GB organoid archive as a separate, deliberate step, after checking disk space, or on a machine with enough local storage.

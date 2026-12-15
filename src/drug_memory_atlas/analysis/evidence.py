@@ -1,6 +1,6 @@
 """Deterministic evidence levels (E0-E5) for persistence claims.
 
-This is a project-specific framework (master prompt Part 9), not an established standard.
+This is a project-specific framework (defined in docs/methodology.md), not an established standard.
 It operationalises the three dimensions of Shi et al. 2026 (Front Pharmacol,
 10.3389/fphar.2026.1966584): persistence after withdrawal, maintenance across divisions or
 clones, and functional consequence on rechallenge. The same inputs always give the same level.

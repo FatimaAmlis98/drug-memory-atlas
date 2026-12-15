@@ -9,7 +9,7 @@ For a treatment-associated transcriptional program, we ask two things:
 1. **Persistence:** how much of it remains after a documented drug-free interval?
 2. **Composition vs state:** where lineage barcodes exist, how much of the post-treatment shift is explained by a change in clone composition (*selection*), and how much by expression change within the same clones (*within-lineage*)?
 
-Terminology follows the master prompt (Part 1.3). A "persistent state" is one still detectable after a documented treatment-free interval. Persistence alone is not called "memory".
+**Terminology.** A "persistent state" is one still detectable after a documented treatment-free interval. Persistence alone is not called "memory".
 
 ## 2. Data eligibility
 

@@ -4,7 +4,17 @@ import streamlit as st
 
 from data import read_csv, read_json
 
-st.set_page_config(page_title="Drug Memory Atlas", layout="wide")
+REPO_URL = "https://github.com/FatimaAmlis98/drug-memory-atlas"
+ABOUT = (
+    "**Drug Memory Atlas** is an evidence-graded re-analysis of post-treatment cell-state persistence "
+    f"in public cancer data. Code, results and methods: {REPO_URL}"
+)
+
+st.set_page_config(
+    page_title="Drug Memory Atlas",
+    layout="wide",
+    menu_items={"About": ABOUT, "Report a bug": f"{REPO_URL}/issues"},
+)
 st.title("Drug Memory Atlas")
 st.caption("Evidence-graded re-analysis of persistent and reversible cancer cell states after treatment")
 
@@ -17,6 +27,23 @@ barcodes exist, is the post-treatment shift explained by **clonal selection** or
 
 Every value in this app is read from files written by the reproducible pipeline
 (`reports/statistical_results/`). Nothing is recomputed or typed in here.
+"""
+)
+
+st.subheader("Key findings")
+st.markdown(
+    """
+1. **Public evidence is thin.** Of 10 audited longitudinal datasets, 3 have a verified drug-free interval,
+   only 1 (a colorectal PDX) has biological replicates, and none has RNA after a same-drug rechallenge.
+2. **Persistence depends on drug and model.** In the colorectal PDX, 0.14 of the irinotecan signature remains
+   after regrowth (95% CI 0.01–0.29, against the time-matched vehicle). In colorectal organoids, persistence
+   ranges from about 0 to about 0.9.
+3. **State change dominates selection.** Strong clonal selection coexists with expression shifts that are
+   mostly within-lineage (selection share at most 0.27; CoCl2 0.53).
+4. **No pathway persists across independent studies** once a global, expression-dependent shift is corrected.
+
+See the **Persistence**, **Lineage** and **Pathways** pages for the underlying estimates, and **About** for
+the project background.
 """
 )
 
@@ -65,4 +92,4 @@ if params is not None and not params.get("parameters", {}).get("expression_resid
         "The pathway results on disk predate the expression-bias correction (decision D15) and are superseded. "
         "Re-run scripts/run_pathways.py."
     )
-st.caption("Pages: use the sidebar. Source: github.com/FatimaAmlis98/DrugResponse-Omics-bioinformatics-pipeline")
+st.caption(f"Use the sidebar to move between pages. Source code and result files: {REPO_URL}")

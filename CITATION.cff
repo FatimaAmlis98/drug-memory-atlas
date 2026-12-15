@@ -3,8 +3,14 @@ message: "If you use this software or its results, please cite it as below, and 
 title: "Drug Memory Atlas: evidence-graded re-analysis of post-treatment cell-state persistence in public cancer data"
 type: software
 authors:
-  - name: "FatimaAmlis98"
+  - given-names: "Fatima"
+    family-names: "Amlis"
 repository-code: "https://github.com/FatimaAmlis98/drug-memory-atlas"
+url: "https://drug-memory-atlas-292wg26qzxaybhtmwgvkub.streamlit.app/"
+abstract: >-
+  An evidence-graded re-analysis of whether treatment-induced cancer cell states persist after the
+  drug is removed, and whether post-treatment shifts reflect clonal selection or within-lineage state
+  change, using public longitudinal bulk, single-cell and lineage-barcoded data.
 license: MIT
 version: "0.1.0"
 date-released: "2026-11-08"
@@ -12,4 +18,5 @@ keywords:
   - drug-tolerant persister
   - single-cell RNA-seq
   - lineage tracing
+  - drug resistance
   - reproducible research

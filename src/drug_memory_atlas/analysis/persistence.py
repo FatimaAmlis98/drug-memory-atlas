@@ -5,7 +5,7 @@ Conventions:
 - ``beta_wd``: effect of the post-withdrawal condition vs its reference, log2 scale.
 Both must be estimated against comparable references; the caller is responsible for that and
 must record which contrasts were used. These functions refuse to produce numbers when the
-ratio would be uninterpretable (master prompt Part 7.4).
+ratio would be uninterpretable (see docs/methodology.md, decision D6).
 """
 
 from __future__ import annotations
