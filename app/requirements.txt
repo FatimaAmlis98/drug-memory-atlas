@@ -1,0 +1,8 @@
+# Dependencies for the deployed Streamlit app (Streamlit Community Cloud).
+# Community Cloud reads the dependency file next to the entrypoint (app/Home.py) before the
+# root uv.lock, and the root uv.lock installs only the core dependencies, not the `app` extra,
+# so plotly was missing and the Persistence and Lineage pages failed. Keep in step with the
+# `app` extra in pyproject.toml and the versions in uv.lock.
+streamlit==1.68.0
+plotly==7.2.0
+pandas==2.3.3

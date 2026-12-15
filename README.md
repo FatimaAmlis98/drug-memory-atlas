@@ -102,6 +102,9 @@ Launch the app:
 streamlit run app/Home.py
 ```
 
+The deployed app (Streamlit Community Cloud) installs its packages from `app/requirements.txt`, not from
+`uv.lock`. When an app page imports a new package, add it there too.
+
 ## Data sources
 
 | Dataset | Source | Licence / access |
