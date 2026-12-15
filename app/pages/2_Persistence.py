@@ -1,20 +1,55 @@
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+import ui
 
 from data import COLORS, MUTED, download, persistence_table, read_csv
 
-st.set_page_config(page_title="Persistence", layout="wide")
-st.title("Persistence after a drug-free interval")
-st.markdown(
+ui.setup("Persistence", ":material/history:")
+ui.page_header("Persistence after a drug-free interval", eyebrow="Results · signature persistence")
+ui.callout(
     "**Projection** = share of the on-treatment expression signature still present after the drug-free "
     "interval (0 = fully reversed, 1 = fully persistent). The grey tick is a negative control "
-    "(random split of the reference, or vehicle vs vehicle), which should be near 0."
+    "(random split of the reference, or vehicle vs vehicle), which should be near 0.",
+    title="How to read this page",
+    kind="note",
 )
 
 df = persistence_table()
 if df is None:
     st.warning("No persistence results found. Run the GSE145356 and organoid persistence scripts.")
     st.stop()
+pdx = df[df.model.str.contains("PDX")]
+org = df[~df.model.str.contains("PDX")]
+cards = []
+if not pdx.empty:
+    r = pdx.iloc[0]
+    cards.append(
+        ui.Metric(
+            "CRC PDX · irinotecan",
+            ui.fmt(r.projection),
+            "projection",
+            f"95% CI {ui.fmt(r.low)}–{ui.fmt(r.high)} · tumour-level bootstrap · {r.max_evidence}",
+            COLORS[0],
+        )
+    )
+    if pd.notna(r.negative_control):
+        cards.append(
+            ui.Metric("PDX negative control", ui.fmt(r.negative_control), note="Should be near 0", color=MUTED)
+        )
+if not org.empty:
+    cards.append(
+        ui.Metric(
+            "CRC organoids · range",
+            f"{ui.fmt(org.projection.min())} to {ui.fmt(org.projection.max())}",
+            note=f"{len(org)} drug × model estimates · clone-cluster bootstrap · ≤ E2",
+            color=COLORS[1],
+        )
+    )
+cards.append(ui.Metric("Estimates", str(len(df)), note=f"{df.model.nunique()} models", color=COLORS[2]))
+ui.metric_cards(cards)
+ui.section("Projection by model and treatment", "Points are estimates, bars are intervals")
+
 models = list(dict.fromkeys(df.model))
 sel = st.multiselect("Model", models, default=models)
 d = df[df.model.isin(sel)].reset_index(drop=True)
@@ -59,12 +94,14 @@ fig.update_layout(
     legend=dict(orientation="h", y=-0.12),
     margin=dict(l=10, r=10, t=10, b=10),
 )
-fig.add_vline(x=0, line_color="#c3c2b7")
-st.plotly_chart(fig, use_container_width=True)
-st.dataframe(d, use_container_width=True, hide_index=True)
-download(d, "persistence_projection.csv")
+fig.add_vline(x=0, line_color="rgba(137, 135, 129, 0.6)", line_dash="dot")
+chart, table = st.tabs(["Chart", "Table"])
+chart.plotly_chart(fig, use_container_width=True)
+table.dataframe(d, use_container_width=True, hide_index=True)
+with table:
+    download(d, "persistence_projection.csv")
 
-st.subheader("CRC PDX: gene level (replicated, E3)")
+ui.section("CRC PDX: gene level", "Replicated, E3")
 g = read_csv("statistical_results/GSE145356/persistence_genes.csv.gz")
 if g is not None:
     g = g[g.persistence_ratio.notna()]
@@ -74,7 +111,8 @@ if g is not None:
         "(FDR < 0.05) in the same direction after regrowth."
     )
     st.dataframe(g[g.withdrawal_significant_same_sign].sort_values("beta_wd"), use_container_width=True)
-st.caption(
-    "Caveat: on-treatment and regrowth effects come from different sequencing batches, each vs its own "
-    "vehicle (decision D4). Single-cell intervals are clone-cluster bootstraps, not biological replication."
+ui.callout(
+    "On-treatment and regrowth effects come from different sequencing batches, each vs its own "
+    "vehicle (decision D4). Single-cell intervals are clone-cluster bootstraps, not biological replication.",
+    title="Caveat",
 )
