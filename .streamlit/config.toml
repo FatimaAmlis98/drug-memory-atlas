@@ -1,0 +1,53 @@
+# Theme for the Drug Memory Atlas app (read by `streamlit run` from the repository root and by
+# Streamlit Community Cloud). Light and dark variants are both defined, so viewers can switch between
+# them in the app menu (⋮ → Settings → Light / Dark / System); the default follows the system setting.
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+runOnSave = false
+
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap, sans-serif"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
+baseFontSize = 15
+baseRadius = "0.65rem"
+buttonRadius = "full"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+metricValueFontWeight = 700
+showWidgetBorder = true
+showSidebarBorder = true
+# Categorical slots 1-3 match app/data.py COLORS (validated for both backgrounds).
+chartCategoricalColors = ["#2a78d6", "#eb6834", "#1baf7a", "#8b5cf6", "#d6457a", "#898781"]
+
+[theme.light]
+base = "light"
+primaryColor = "#0f766e"
+backgroundColor = "#fbfbf9"
+secondaryBackgroundColor = "#f1f2ee"
+textColor = "#1c2430"
+linkColor = "#0f766e"
+borderColor = "#e2e3dd"
+dataframeHeaderBackgroundColor = "#f1f2ee"
+codeBackgroundColor = "#eef0eb"
+
+[theme.light.sidebar]
+backgroundColor = "#f3f4f0"
+secondaryBackgroundColor = "#e9ebe5"
+
+[theme.dark]
+base = "dark"
+primaryColor = "#2dd4bf"
+backgroundColor = "#0d1117"
+secondaryBackgroundColor = "#161c25"
+textColor = "#e6e9ef"
+linkColor = "#5eead4"
+borderColor = "#262e3a"
+dataframeHeaderBackgroundColor = "#161c25"
+codeBackgroundColor = "#161c25"
+
+[theme.dark.sidebar]
+backgroundColor = "#10151d"
+secondaryBackgroundColor = "#1a212c"

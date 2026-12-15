@@ -76,6 +76,8 @@ streamlit run app/Home.py
 
 The deployed app installs its packages from `app/requirements.txt` rather than `uv.lock`; when an app page imports a new package, add it there too.
 
+The light and dark themes are defined in `.streamlit/config.toml` (run the app from the repository root so it is picked up); viewers switch between them from the app menu (⋮ → Settings). Shared page styling and the card and callout helpers are in `app/ui.py` and `app/assets/style.css`.
+
 ## Repository layout
 
 ```
