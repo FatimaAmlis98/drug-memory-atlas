@@ -1,6 +1,6 @@
 # Repository audit (2026-12-12)
 
-Final repository audit (Part 9 of the master prompt): does a fresh checkout install and pass its checks by following the README?
+Final repository audit: does a fresh checkout install and pass its checks by following the README?
 
 ## What was run
 
@@ -29,4 +29,4 @@ Fix on this branch:
 
 ## Not yet checked
 
-PR #4 also moved **pydeseq2 0.5.4 → 0.7.0** and **scanpy 1.11.5 → 1.12.6**. The committed result tables were made with the older versions. Rerunning GSE145356 (the headline E3 result) with `scripts/compare_to_committed.py` would confirm they still reproduce. That rerun was attempted but needs network access to NCBI GEO, which this environment does not have.
+PR #4 also moved **pydeseq2 0.5.4 → 0.7.0** and **scanpy 1.11.5 → 1.12.6**. The committed result tables were made with the older versions. Rerunning GSE145356 (the headline E3 result) with `scripts/compare_to_committed.py` would confirm they still reproduce. That rerun needed network access to NCBI GEO, which the audit environment did not have. It was completed on 2026-12-14: the projection is unchanged at reported precision (see `PROJECT_STATUS.md` and `reports/reproducibility_check.md`).

@@ -1,6 +1,6 @@
 # Novelty Assessment: Drug Memory Atlas
 
-**Status:** Phase 1 (revision 3, 2026-11-14: adds a documented Europe PMC search; see §10 and `systematic_search/`)
+**Status:** revision 3 ( 2026-11-14: adds a documented Europe PMC search; see §10 and `systematic_search/`)
 **Date:** 2026-11-03
 **Companion file:** `literature_matrix.csv` (23 entries, each with a `verification_status`)
 

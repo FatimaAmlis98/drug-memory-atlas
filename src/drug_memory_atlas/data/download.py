@@ -1,6 +1,6 @@
 """Download manager: verified public URLs, resume, size and checksum checks, provenance.
 
-Design rules (master prompt Part 5.2):
+Design rules:
 - never silently substitute a different file: the URL is recorded exactly as requested;
 - a file is considered complete only when its size matches the server's Content-Length
   (when given) and, if an expected checksum is supplied, the checksum matches;
