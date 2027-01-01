@@ -1,6 +1,6 @@
 # Dependencies for the deployed Streamlit app (Streamlit Community Cloud).
 # Community Cloud reads this file, not uv.lock. Keep it in step with the `app` extra in
 # pyproject.toml and the versions in uv.lock.
-streamlit==1.68.0
-plotly==7.2.0
+streamlit==1.69.0
+plotly==7.3.0
 pandas==2.3.3
