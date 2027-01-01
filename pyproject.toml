@@ -33,7 +33,7 @@ analysis = [
     "plotly>=5.22",
 ]
 dev = ["pytest>=8", "ruff>=0.6", "pre-commit>=3.7"]
-app = ["streamlit==1.68.0", "plotly>=5.22"]
+app = ["streamlit==1.69.0", "plotly>=5.22"]
 
 [project.urls]
 Repository = "https://github.com/FatimaAmlis98/drug-memory-atlas"
